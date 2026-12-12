@@ -1,0 +1,14 @@
+---
+title: 可观测性
+description: '共 3 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。'
+sidebar:
+  order: 10
+---
+
+共 3 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。
+
+<CardGrid>
+<Card title="使用 Admin API 管理组织" href="/docs/observability/misc-admin-api/">将团队接入 Claude API 时，每次都要在 Console 中重复点击相同的操作：邀请每位成员、创建工作区、添加成员、检查现有 API 密钥，并为 CI 设置身份。手动操作既不会留下记录，也无法扩展到多个团队。</Card>
+<Card title="Usage & Cost Admin API 实用指南" href="/docs/observability/observability-usage-cost-api/">以编程方式访问 Claude API 使用量和费用数据的实用指南</Card>
+<Card title="使用 OpenTelemetry 跟踪 Claude API 请求和 Managed Agents 会话" href="/docs/observability/observability-opentelemetry-tracing/">Claude 请求速度慢或成本高，并不能告诉你时间和令牌都花在了哪里。OpenTelemetry (OTel) span 可以，而它们来自两个地方。Claude SDK 会在你的进程内为每个发出的请求生成 span。Claude API 会在 Anthropic 侧为每个请求内部执行的工作生成 span，并将其直接发送…</Card>
+</CardGrid>

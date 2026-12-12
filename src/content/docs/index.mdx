@@ -1,0 +1,106 @@
+---
+title: Claude 食谱中文站
+description: 跟随上游 anthropics/claude-cookbooks 的中文导航站，共 102 篇可运行的 Claude 食谱，全部译成中文全文。
+mode: custom
+sidebar: false
+tableOfContents: false
+---
+
+<div class="mx-auto w-full max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pt-16">
+
+  <p class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+    <span class="inline-block size-2 rounded-full bg-success motion-safe:animate-pulse" aria-hidden="true"></span>
+    Anthropic 官方项目 · claude-cookbooks 中文导航 · 2026-12-09 更新
+  </p>
+
+  <h1 class="mt-5 text-4xl leading-[1.15] font-bold tracking-tight text-balance sm:text-5xl">
+    用真实代码，学会用 Claude 构建。
+  </h1>
+
+  <p class="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
+    Claude 食谱是 Anthropic 官方的开发者指南合集，帮你把 Claude 集成进自己的项目。每篇都是能直接跑的代码或完整示例：智能体、工具调用、检索增强、多模态、评估……从入门到高级技术。
+  </p>
+
+  <div class="mt-7 flex flex-wrap gap-3">
+    <a href="/docs/claude-managed-agents/" class="inline-flex h-11 items-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground no-underline transition-opacity hover:opacity-90">开始读文档</a>
+    <a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-lg bg-card px-5 text-sm font-medium text-foreground ring ring-border no-underline transition-shadow hover:shadow-default">在 GitHub 打开项目 ↗</a>
+    <a href="https://www.anthropic.com" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-lg px-5 text-sm font-medium text-muted-foreground no-underline hover:text-foreground">获取 API 密钥</a>
+  </div>
+
+  <dl class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border ring ring-border sm:grid-cols-4">
+    <div class="bg-card px-5 py-4"><dt class="text-sm text-muted-foreground">收录食谱</dt><dd class="mt-1 text-2xl font-semibold">102</dd></div>
+    <div class="bg-card px-5 py-4"><dt class="text-sm text-muted-foreground">主题分类</dt><dd class="mt-1 text-2xl font-semibold">13</dd></div>
+    <div class="bg-card px-5 py-4"><dt class="text-sm text-muted-foreground">上游快照</dt><dd class="mt-1 font-mono text-lg">5484c26</dd></div>
+    <div class="bg-card px-5 py-4"><dt class="text-sm text-muted-foreground">主要语言</dt><dd class="mt-1 text-2xl font-semibold">Python</dd></div>
+  </dl>
+
+  <section aria-labelledby="home-about" class="mt-16">
+    <p class="text-sm font-medium tracking-wide text-brand uppercase">关于项目</p>
+    <h2 id="home-about" class="mt-2 text-2xl font-semibold">这是什么</h2>
+    <p class="mt-2 max-w-2xl text-muted-foreground">一句话：官方出品的 Claude 实战代码库。这个中文站收录全部 102 篇的中文全文，在本站就能读，不用跳 GitHub。</p>
+    <CardGrid>
+      <Card title="能直接跑的代码" icon="ph:code">每篇食谱都带完整代码片段，复制后改改密钥就能跑。想法再好，不如先跑通一遍。</Card>
+      <Card title="从入门到高级" icon="ph:stack">分类、摘要、提示缓存这些基础用法，到托管智能体、工具搜索这些高级技术，都有对应的食谱。</Card>
+      <Card title="跟随官方更新" icon="ph:arrows-counter-clockwise">目录来自上游 registry.yaml 的最新快照，代码、注释和正文都已译成中文。</Card>
+    </CardGrid>
+  </section>
+
+  <section aria-labelledby="home-start" class="mt-16">
+    <p class="text-sm font-medium tracking-wide text-brand uppercase">开始之前</p>
+    <h2 id="home-start" class="mt-2 text-2xl font-semibold">三步跑通第一篇</h2>
+    <p class="mt-2 text-muted-foreground">准备好这三样，就能打开任意一篇开始改。</p>
+    <Steps>
+      <Step title="拿到 API 密钥">在 Anthropic 注册并创建密钥。示例主要用 Python，但思路能搬到任何语言。</Step>
+      <Step title="装好 SDK">装 Python 和 anthropic SDK，把密钥放进环境变量，别写死在代码里。</Step>
+      <Step title="挑一篇跑起来">从分类或摘要这类简单食谱入手，跑通后再看工具调用和智能体模式。</Step>
+    </Steps>
+    <p class="mt-4"><a href="/docs/claude-managed-agents/">先去文档页挑第一篇 →</a></p>
+  </section>
+
+  <section aria-labelledby="home-cats" class="mt-16">
+    <p class="text-sm font-medium tracking-wide text-brand uppercase">按主题浏览</p>
+    <h2 id="home-cats" class="mt-2 text-2xl font-semibold">13 个分类</h2>
+    <p class="mt-2 text-muted-foreground">点任意分类进入该分类页，里面是该类全部食谱的中文标题和说明。</p>
+    <CardGrid>
+      <Card title="托管智能体" href="/docs/claude-managed-agents/">19 篇 · 数据分析师、Slack 数据机器人、SRE 事件响应等托管智能体教程。</Card>
+      <Card title="集成" href="/docs/integrations/">12 篇 · 与外部服务和其他框架的集成示例。</Card>
+      <Card title="工具" href="/docs/tools/">11 篇 · 程序化工具调用、工具搜索、自动上下文压缩等。</Card>
+      <Card title="响应生成" href="/docs/responses/">11 篇 · 从摘要、分类到结构化输出的各类响应任务。</Card>
+      <Card title="Claude Agent SDK" href="/docs/claude-agent-sdk/">11 篇 · 用 Agent SDK 构建研究、审查和可靠性智能体。</Card>
+      <Card title="智能体模式" href="/docs/agent-patterns/">10 篇 · 编排器-工作者、评估器-优化器等可复用的智能体工作流。</Card>
+      <Card title="检索增强" href="/docs/rag-retrieval/">9 篇 · 上下文检索、RAG 管线、文本转 SQL 与知识图谱。</Card>
+      <Card title="多模态" href="/docs/multimodal/">6 篇 · 视觉读取、图表解析与子代理多模态处理。</Card>
+      <Card title="评估" href="/docs/evals/">4 篇 · 构建评估集与复现搜索基准。</Card>
+      <Card title="可观测性" href="/docs/observability/">3 篇 · OpenTelemetry 追踪与用量成本 API。</Card>
+      <Card title="技能" href="/docs/skills/">3 篇 · Skills 的介绍、财务应用与自定义开发。</Card>
+      <Card title="扩展思考" href="/docs/thinking/">2 篇 · 扩展思考与带工具使用的扩展思考。</Card>
+      <Card title="微调" href="/docs/fine-tuning/">1 篇 · 在 Bedrock 上微调 Claude。</Card>
+    </CardGrid>
+  </section>
+
+  <section aria-labelledby="home-resources" class="mt-16">
+    <p class="text-sm font-medium tracking-wide text-brand uppercase">深入探索</p>
+    <h2 id="home-resources" class="mt-2 text-2xl font-semibold">官方资源</h2>
+    <p class="mt-2 text-muted-foreground">食谱之外，这些地方能查到更完整的说明。</p>
+    <CardGrid>
+      <Card title="开发者文档" href="https://docs.claude.com/claude/docs/guide-to-anthropics-prompt-engineering-resources">Anthropic 官方开发者文档，涵盖 API 参考、指南与最佳实践。</Card>
+      <Card title="支持中心" href="https://support.anthropic.com">获取技术支持、常见问题解答与故障排除指导。</Card>
+      <Card title="Discord 社区" href="https://www.anthropic.com/discord">加入开发者社区，交流经验、分享项目与获取灵感。</Card>
+      <Card title="AWS 上的 Anthropic" href="https://github.com/aws-samples/anthropic-on-aws">探索在 AWS 基础设施上使用 Claude 的示例和解决方案。</Card>
+    </CardGrid>
+  </section>
+
+  <section aria-labelledby="home-join" class="mt-16 rounded-2xl bg-card px-6 py-10 text-center ring ring-border sm:px-10">
+    <h2 id="home-join" class="text-2xl font-semibold">参与贡献</h2>
+    <p class="mx-auto mt-3 max-w-xl text-muted-foreground">Claude 食谱靠开发者社区持续更新。提交想法、修错字、新增指南或改进现有内容，都能让这份资源对更多人有用。</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="https://github.com/anthropics/claude-cookbooks/issues" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground no-underline transition-opacity hover:opacity-90">提交想法</a>
+      <a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-lg bg-card px-5 text-sm font-medium text-foreground ring ring-border no-underline transition-shadow hover:shadow-default">查看源码</a>
+    </div>
+  </section>
+
+  <footer class="mt-14 border-t border-border pt-6 text-sm text-muted-foreground">
+    <p>中文导航站，跟随上游持续同步。食谱内容版权归 Anthropic 所有，见仓库 LICENSE。</p>
+  </footer>
+
+</div>

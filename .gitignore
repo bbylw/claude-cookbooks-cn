@@ -1,15 +1,22 @@
 node_modules/
 dist/
-.DS_Store
+.astro/
+.wrangler/
+.nimbus/
 
-# Translation pipeline intermediates (regenerable from content/raw + upstream).
-# Only content/zh/ is the committed source of truth.
-content/raw/
-content/clean/
-content/code-store/
-content/code-store2/
-content/prose/
-content/prose2/
-content/prose2-chunks/
-content/zh-en/
-content/zh/_*.md
+.env
+.env.local
+.env.*.local
+.env.production
+.dev.vars
+.dev.vars.*
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

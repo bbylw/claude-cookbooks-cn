@@ -1,0 +1,22 @@
+---
+title: Claude Agent SDK
+description: '共 11 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。'
+sidebar:
+  order: 5
+---
+
+共 11 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。
+
+<CardGrid>
+<Card title="构建一个单行研究代理" href="/docs/claude-agent-sdk/claude-agent-sdk-00-the-one-liner-research-agent/">研究任务会耗费专家数小时：市场分析师手动收集竞争情报，法律团队跟踪监管变化，工程师查阅文档调查错误报告。核心挑战不在于找到信息，而在于根据刚刚发现的内容，判断接下来该搜索什么。</Card>
+<Card title="01 - Chief of Staff 智能体" href="/docs/claude-agent-sdk/claude-agent-sdk-01-the-chief-of-staff-agent/">在 notebook 00 中，我们构建了一个简单的研究智能体。在本 notebook 中，我们将逐步介绍用于构建全面智能体的 Claude Code SDK 关键功能。对于每项功能，我们都会说明： - 是什么：这项功能是什么 - 为什么：这项功能能做什么，以及为什么你会想要使用它 - 怎么做：展示如何使用它的最简实现</Card>
+<Card title="02 - 可观测性代理" href="/docs/claude-agent-sdk/claude-agent-sdk-02-the-observability-agent/">在前面的笔记本中，我们构建了一个基础研究代理和一个幕僚长多代理框架。虽然我们构建的代理已经很强大，但它们能够完成的任务仍然有限：网页搜索代理只能搜索互联网，而我们的幕僚长代理只能与自己的文件系统交互。</Card>
+<Card title="SRE 事件响应智能体" href="/docs/claude-agent-sdk/claude-agent-sdk-03-the-site-reliability-agent/">凌晨 3 点，寻呼机响起，API 开始返回 500 错误。你睡眼惺忪地盯着仪表盘，在十几个服务之间关联指标和日志，而客户受到的影响每分钟都在扩大。本 Notebook 将构建一个 SRE 事件响应智能体，让它自主处理整个工作流程：调查事件、找出根本原因、实施修复措施，并记录结果。</Card>
+<Card title="从 OpenAI Agents SDK 迁移" href="/docs/claude-agent-sdk/claude-agent-sdk-04-migrating-from-openai-agents-sdk/">如果你的应用基于 OpenAI Agents SDK，并想将其移植到 Claude Agent SDK，本笔记本将通过一个示例——费用审批代理——逐一映射各项基本构件。</Card>
+<Card title="构建会话浏览器" href="/docs/claude-agent-sdk/claude-agent-sdk-05-building-a-session-browser/">当你将智能体作为产品交付（例如桌面应用、IDE 扩展或内部聊天机器人）时，用户最先提出的需求往往是侧边栏。他们想查看上周二的对话，跳回其中继续交流，也可能想另辟新方向，同时保留原始对话。智能体循环只是产品的一半，另一半则是会话管理。</Card>
+<Card title="托管你的智能体" href="/docs/claude-agent-sdk/claude-agent-sdk-07-hosting-the-agent/">你已经在 notebook 00 中构建了一个研究智能体。它运行在你的笔记本电脑上。现在，其他人也需要使用它：队友、定时任务、Web 应用或客户。这意味着它必须在你的终端之外的某个地方运行，持续保持运行，在重启后继续对话，并且不能泄露你的 API 密钥。</Card>
+<Card title="使用动态工作流大规模编排子代理" href="/docs/claude-agent-sdk/claude-agent-sdk-08-dynamic-workflows/">要核查一份投资者更新草稿，就得检查许多彼此独立的说法，对每一项作出真正的判断，并确保核查确实执行：项目更多、判断更复杂、还要强制执行核查，这些工作远超一个上下文窗口所能轻松容纳的范围。动态工作流是 Claude Code 的一项功能，适用于这类需要的代理数量超过单次对话协调能力的任务。Claude 不再逐轮编排，而是为…</Card>
+<Card title="构建定时运行的仓库审查器" href="/docs/claude-agent-sdk/claude-agent-sdk-scheduled-repository-reviewer-scheduled-repository-reviewer/">把反复进行的审查工作变成由你掌控、无人值守的任务。即使一个仓库已经经过良好审查，两次审查之间也会发生变化，而这些变化可能带来此前审查未发现的问题。本示例将这项工作交给一个 agent。</Card>
+<Card title="漏洞检测代理" href="/docs/claude-agent-sdk/claude-agent-sdk-06-the-vulnerability-detection-agent/">安全团队希望在攻击者之前发现内存安全漏洞，但现有工具让这件事变得困难：静态分析器会产生大量误报，导致审查人员不再查看结果；而模糊测试器则需要为每个入口点手写一个测试桩，才能发现问题。本指南将介绍如何使用 Claude Agent SDK 构建漏洞发现代理：它使用 Claude Code 内置的 Read、Grep 和…</Card>
+<Card title="使用 Claude Agent SDK 打通代码审查瓶颈" href="/docs/claude-agent-sdk/claude-agent-sdk-pr-review-crew-pr-review-crew/"></Card>
+</CardGrid>

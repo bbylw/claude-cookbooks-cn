@@ -1,0 +1,21 @@
+---
+title: 智能体模式
+description: '共 10 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。'
+sidebar:
+  order: 6
+---
+
+共 10 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。
+
+<CardGrid>
+<Card title="Claude API 的成本优化" href="/docs/agent-patterns/cost-optimization-cost-optimization/">AI 的采用正在呈现出一种熟悉的模式：你基于 AI 构建产品，以保持在智能前沿，但随着产品规模扩大，令牌成本变得难以持续。当前风潮将这种现象称为从“tokenmaxxing”转向“budgetmaxxing”。然而，站得住脚的解决方案并不是降级模型或缩小 AI 用例的范围。相反，我们发现，成功的团队会专注于优化模型周边…</Card>
+<Card title="延迟优化：Claude API" href="/docs/agent-patterns/latency-optimization-latency-optimization/">优化 LLM 工作负载需要在质量、成本和延迟之间取得平衡。我们的多数教程都介绍如何提升输出质量，成本优化教程介绍如何控制支出。本教程则讲解如何让由 Claude 驱动的体验尽可能快速。</Card>
+<Card title="会话记忆压缩" href="/docs/agent-patterns/misc-session-memory-compaction/">与 Claude 进行的长时间对话可能会超出上下文限制，导致重要信息丢失。无论你是在构建编程助手、创意写作工具，还是客服代理，管理会话记忆对于维持连贯性和质量都至关重要。</Card>
+<Card title="使用 Haiku 作为子代理" href="/docs/agent-patterns/multimodal-using-sub-agents/">在本教程中，我们将演示如何使用 Claude Haiku 5.5 子代理模型分析 Apple 2023 年财务业绩报告，从业绩公告 PDF 中提取相关信息。随后，我们将使用 Claude Opus 5.5 根据问题生成回答，并使用 matplotlib 创建图表作为辅助说明。</Card>
+<Card title="基本的多 LLM 工作流" href="/docs/agent-patterns/patterns-agents-basic-workflows/">本笔记本演示三种简单的多 LLM 工作流。它们以成本或延迟为代价，换取任务表现可能得到的提升：</Card>
+<Card title="评估器-优化器工作流" href="/docs/agent-patterns/patterns-agents-evaluator-optimizer/">在此工作流中，一个 LLM 调用负责生成响应，另一个则在循环中提供评估和反馈。</Card>
+<Card title="编排器-工作者工作流" href="/docs/agent-patterns/patterns-agents-orchestrator-workers/">你是否曾需要针对同一项任务获取多个视角，却无法预先判断哪些视角最有价值？编排器-工作者模式通过让一个中央 LLM 分析每项具体任务，并动态确定最适合委派给专业工作者 LLM 的子任务，解决了这个问题。</Card>
+<Card title="使用 Claude 进行异步多智能体编排" href="/docs/agent-patterns/patterns-agents-async-multi-agent-orchestration/">本指南展示了 Claude Opus 4.8 系统卡中多智能体结果背后的两种多智能体编排模式的基本形态：固定 N 智能体团队和异步子智能体。这里没有具体领域任务——只介绍消息传递和子智能体机制，让你准确了解哪些工具会以什么顺序触发，然后替换成你自己的工具和任务即可。</Card>
+<Card title="延迟压力与预算下的多智能体团队" href="/docs/agent-patterns/patterns-agents-latency-multi-agent/">我们的多智能体团队由一个主智能体组成，它可以派生辅助智能体并行处理任务的不同部分。若不加干预，团队会优先追求全面，而非速度：任何智能体的上下文都不会告诉它，提问者已经等了多久，或愿意等多久。在本教程中，我们将引导 Claude 感知时间，从而更快地完成任务。</Card>
+<Card title="使用 Claude 执行内容政策" href="/docs/agent-patterns/capabilities-content-moderation-guide/">内容审核是指在内容发布前，依据书面政策检查内容，然后决定如何处理：发布、拒绝，或交由人工审核。内容可能来自任何地方：用户评论、卖家商品信息、广告创意，以及必须经法务批准的营销活动。政策由政策、法务或品牌团队用通俗英文撰写，而内容到达的速度远超任何审核团队的阅读速度。这个流程中的所有负责人都面临同样的矛盾：政策由人用文字…</Card>
+</CardGrid>

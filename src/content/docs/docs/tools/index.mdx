@@ -1,0 +1,22 @@
+---
+title: 工具
+description: '共 11 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。'
+sidebar:
+  order: 3
+---
+
+共 11 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。
+
+<CardGrid>
+<Card title="威胁情报增强代理" href="/docs/tools/tool-use-threat-intel-enrichment-agent/">安全分析师常常需要花费数小时，手动在各种威胁情报来源之间进行关联查询——在 VirusTotal 中查询文件哈希，在 AbuseIPDB 中检查 IP，再与 MITRE ATT&CK 交叉核对，最后将所有信息汇总成报告。本指南将演示如何构建一个由 Claude 驱动的代理，自动完成整个工作流程。</Card>
+<Card title="使用 Claude API 进行程序化工具调用（PTC）" href="/docs/tools/tool-use-programmatic-tool-calling-ptc/">程序化工具调用（PTC）允许 Claude 在代码执行环境中编写代码，以编程方式调用工具，而不必每次调用工具都通过模型往返处理。对于多次工具调用，这可以大幅降低端到端延迟；同时，还可以让模型编写代码，在内容进入模型上下文窗口之前去除无关信息（例如，在大型且杂乱的文件中搜索关键内容），从而显著减少 token 消耗。</Card>
+<Card title="使用嵌入向量进行工具搜索：将 Claude 扩展到数千种工具" href="/docs/tools/tool-use-tool-search-with-embeddings/">使用数十种专用工具构建 Claude 应用，很快就会遇到瓶颈：预先提供所有工具定义会占用上下文窗口、增加延迟和成本，也会让 Claude 更难找到合适的工具。工具数量超过约 100 种后，这种方式就不切实际了。</Card>
+<Card title="自动上下文压缩" href="/docs/tools/tool-use-automatic-context-compaction/">长时间运行的智能体任务往往会超出上下文限制。工具密集型工作流或长时间对话会迅速耗尽 token 上下文窗口。在 面向 AI 智能体的有效上下文工程 中，我们讨论了如何通过管理上下文来避免性能下降和上下文腐化。</Card>
+<Card title="AI 智能体的上下文工程：记忆、压缩与工具结果清理" href="/docs/tools/tool-use-context-engineering-context-engineering-tools/">构建长周期智能体时，一个常见挑战是管理上下文。工具结果、模型自身的推理和用户消息都会不断累积，最终要么触及 token 上限，要么开始为已不再有帮助的上下文付费。针对“大海捞针”式基准测试的研究揭示了“上下文衰退”这一概念：随着上下文窗口中的 token 数量增加，模型从上下文中准确回忆信息的能力会下降。因此，即使尚未…</Card>
+<Card title="将计算器工具与 Claude 配合使用" href="/docs/tools/tool-use-calculator-tool/">在本教程中，我们将演示如何为 Claude 提供计算器工具，使其能够准确执行算术运算。这很有用，因为 LLM 在算术方面出了名地不擅长，而为 Claude 提供数学工具可以确保计算结果可靠。</Card>
+<Card title="使用客户端工具创建客户服务代理" href="/docs/tools/tool-use-customer-service-agent/">本教程将演示如何结合 Claude 和客户端工具创建客户服务聊天机器人。该聊天机器人能够查询客户信息、获取订单详情，并代表客户取消订单。我们将定义所需的工具，并模拟生成响应，以展示聊天机器人的功能。</Card>
+<Card title="面向长期运行智能体的上下文编辑与记忆" href="/docs/tools/tool-use-memory-cookbook/">跨多个会话运行或处理长期任务的 AI 智能体面临两大挑战：它们会在对话之间丢失已学到的模式，而在长时间交互过程中，上下文窗口也会逐渐填满。</Card>
+<Card title="使用批处理工具鼓励并行调用工具" href="/docs/tools/tool-use-parallel-tools/">默认情况下，Claude 可以在单个助手轮次中调用多个工具（除非设置了 disable_parallel_tool_use，否则并行工具调用处于启用状态），而且当前模型通常会在请求明显需要多个工具时自行这样做。不过，在某些提示下，模型仍可能选择逐个调用工具，导致每次调用都多耗费一次往返。一种明确启用批处理的方法是使用“…</Card>
+<Card title="工具选择" href="/docs/tools/tool-use-tool-choice/">工具使用支持一个名为 tool_choice 的参数，用于指定希望 Claude 如何调用工具。在本教程中，我们将了解它的工作方式以及适用场景。继续之前，请确保你已熟悉 Claude 工具使用的基础知识。</Card>
+<Card title="使用 Pydantic 和 Anthropic 工具调用的笔记保存工具" href="/docs/tools/tool-use-tool-use-with-pydantic/">在本示例中，我们将创建一个工具，用于保存包含作者和元数据的笔记，并在调用该工具时使用 Pydantic 验证模型的响应。我们将定义必要的 Pydantic 模型、处理工具调用，并确保模型的响应符合预期的架构。</Card>
+</CardGrid>

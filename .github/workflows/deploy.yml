@@ -7,15 +7,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Allow only one concurrent Pages deployment; do not cancel a running build/deploy.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  # Build job
   build:
-    name: Build with Vite+
+    name: Build with Nimbus + Astro
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
@@ -44,44 +44,40 @@ jobs:
         run: |
           node --version
           pnpm --version
-          pnpm exec vp --version
+          pnpm exec astro --version
 
       - name: Build
+        env:
+          ASTRO_BASE: /claude-cookbooks-cn
         run: pnpm build
 
       - name: Smoke test build output
         run: |
           test -f dist/index.html
-          test -f dist/docs.html
-          test -f dist/sitemap.xml
+          test -f dist/docs/index.html
+          test -f dist/sitemap-index.xml
           test -f dist/robots.txt
           grep -q "Claude" dist/index.html
-          grep -q "application/ld+json" dist/index.html
-          grep -q 'id="side-nav"' dist/docs.html
-          grep -q 'id="grid"' dist/docs.html
-          test -d dist/docs
-          find dist/docs -name index.html | grep -q .
-          grep -q 'article-body' dist/docs/*/index.html
           test "$(find dist/docs -name index.html | wc -l)" -ge 100
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
-  # Deployment job
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy Pages artifact
         id: deployment
         uses: actions/deploy-pages@v5

@@ -117,6 +117,7 @@ pdf_paths = [path for path in pdf_paths if path is not None]
 
 我们使用 ThreadPoolExecutor 并发下载 PDF，并将文件路径存储在 pdf_paths 中。
 
+```
 ## 步骤 4：使用 Opus 为 Haiku 生成具体提示
 我们来使用 Opus 作为协调器，让它根据用户提出的问题，为每个 Haiku 子代理编写具体的提示。
 

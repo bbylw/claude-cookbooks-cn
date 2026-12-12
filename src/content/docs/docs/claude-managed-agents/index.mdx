@@ -1,0 +1,30 @@
+---
+title: 托管智能体
+description: '共 19 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。'
+sidebar:
+  order: 1
+---
+
+共 19 篇。按难度从基础到高级排列，点开任意一篇直接看中文全文。
+
+<CardGrid>
+<Card title="使用 Claude Managed Agents 构建数据分析师智能体" href="/docs/claude-managed-agents/managed-agents-data-analyst-agent/">每个团队里总有那么一个人，会拿到一份 CSV 文件，然后被问：“这里面有什么值得关注的？”在本教程中，你将构建一个智能体来回答这个问题：上传 CSV 文件，获取一份带有交互式图表的叙述式 HTML 报告。</Card>
+<Card title="使用 Claude Managed Agents 构建 Slack 数据分析机器人" href="/docs/claude-managed-agents/managed-agents-slack-data-bot/">你将使用 Bolt for Python（Slack 官方应用构建框架），把 data_analyst_agent.ipynb 中的智能体封装成 Slack 机器人。提及机器人并附上问题和 CSV 文件，即可获得发布在对话串中的叙述式报告。后续消息会在同一会话中继续处理。</Card>
+<Card title="迭代：执行 → 观察 → 修复" href="/docs/claude-managed-agents/managed-agents-cma-iterate-fix-failing-tests/">这是入门笔记本。你将通过完成智能体最普遍的工作，了解 Managed Agents API 的接口：尝试操作、查看结果、再试一次。我们会上传一个包含两个预设 bug 的小型包，让智能体通过测试，然后观察它反复执行这一流程、运行测试、读取 traceback、编辑代码、重新运行，直到所有测试通过。</Card>
+<Card title="操作：在生产环境中运行 Managed Agents" href="/docs/claude-managed-agents/managed-agents-cma-operate-in-production/">其他大多数 Managed Agents cookbook 都聚焦于 agent 循环本身，让 agent 针对一个 fixture 完成一些有用的工作。本篇则讲述围绕这一循环的配套机制：在将 Managed Agents 应用交给真实用户使用之前，你需要准备好这些部分：</Card>
+<Card title="使用 Claude Managed Agents 构建 SRE 事件响应智能体" href="/docs/claude-managed-agents/managed-agents-sre-incident-responder/">凌晨 3 点生产环境告警响起时，总得有人调取日志、找到正确的运行手册、追查配置错误、创建 PR，并让它获得批准。智能体可以替你完成第一轮排查，在你坐到键盘前就准备好一个待审核的修复方案——前提是它掌握了恰当的上下文，而且最终决定由人来做。</Card>
+<Card title="提示词版本管理与回滚" href="/docs/claude-managed-agents/managed-agents-cma-prompt-versioning-and-rollback/">想象你是一名产品经理，你的产品支持系统使用 LLM 将收到的工单路由给合适的团队。你想调整路由提示词，让更多与 API 相关的工单转给平台团队。以前，提示词保存在代码库中。修改它需要提交 PR、运行 CI 并部署。回滚也需要执行同样的流程。Managed Agents 则将提示词保存在服务端。每次调用 agents.u…</Card>
+<Card title="构建能够记住用户的智能体" href="/docs/claude-managed-agents/managed-agents-cma-remember-user-preferences/">大多数智能体每次对话都是从零开始。客户告诉购物助手自己的尺码、预算，以及会避开哪些材质；等下次回来时，智能体却什么都不记得了。客户不得不重复说明，体验也因此显得千篇一律，而非贴心个性化。</Card>
+<Card title="多智能体：协调专家团队" href="/docs/claude-managed-agents/managed-agents-cma-coordinate-specialist-team/">我们将使用 Claude Managed Agents 和多智能体协调器模式，为一家虚构公司 Northstar 自动撰写销售提案。Northstar 向中型市场的运营团队销售工作流自动化平台。</Card>
+<Card title="编排器模式：大模型负责规划，小模型负责执行" href="/docs/claude-managed-agents/managed-agents-cma-plan-big-execute-small/">大多数智能体工作负载都包含两种截然不同的任务：少量规划和判断，以及大量机械式的阅读和操作。网络研究是其中最极端的例子，也是本笔记本采用的示例：要对照权威来源核实二十项事实，就意味着要让模型读取数十万 token 的网页内容；按前沿模型的费率计算，阅读成本占据了账单的大头。</Card>
+<Card title="Outcomes：能够验证自身工作的智能体" href="/docs/claude-managed-agents/managed-agents-cma-verify-with-outcome-grader/">智能体擅长产出看起来已经完成的东西。让它写一份附带引用的研究简报，你会得到一份整洁、带脚注的文档。仔细一看，通常还有改进空间：某个主题论述不够充分，一段引文与来源不符，某条引用依赖的是新闻稿而非原始申报文件。发现这些问题需要人工审查循环：你阅读输出，找出不妥之处，再次提示智能体。而你在这些轮次里给出的许多反馈，其实本可…</Card>
+<Card title="多智能体：实时观看课程团队协作" href="/docs/claude-managed-agents/managed-agents-cma-watch-subagents-live/">将任务委派给子代理的协调器存在可观测性缺口。会话级流会在模型生成主线程文本时实时预览，但子代理的输出只有在整个回合缓冲完毕后才会显示。如果研究员运行两分钟，你就会有两分钟什么也看不到。</Card>
+<Card title="顾问：让工作代理在执行过程中咨询更强大的模型" href="/docs/claude-managed-agents/managed-agents-cma-consult-an-advisor/">每一轮都使用能力最强的模型，是稳妥但昂贵的选择。使用中档模型成本较低，直到代理遇到任务中唯一一个需要更多判断力的决策，而那时它可能已经做出了决定。通常的解决办法是自行构建升级机制：检测棘手情况、打包上下文、调用更大的模型，再把答案拼接回来。</Card>
+<Card title="预算：限制单个会话的支出" href="/docs/claude-managed-agents/managed-agents-cma-cap-session-spend/">无人值守的代理在成本方面没有自然的停止点。一项使用网络搜索的研究任务可能会不断延伸，再多抓取上百个页面。编码循环可能会为了通过一个不稳定的测试而一直重试到天亮。没有上限，你只能等账单来了才知道花了多少。</Card>
+<Card title="Skills：自动发现仓库中的 `.claude/skills`" href="/docs/claude-managed-agents/managed-agents-cma-use-skills-from-a-repo/">已经为 Claude Code 编写 Skills 的团队，会将它们保存在仓库中，路径为 .claude/skills//SKILL.md，并与其描述的代码一同进行版本管理。把每个 Skill 上传到 Skills API，再为每个 agent 固定版本，不仅会重复这项工作，而且只要有人修改仓库，二者就会立刻产生偏差。</Card>
+<Card title="数据驻留：固定智能体的推理地理位置" href="/docs/claude-managed-agents/managed-agents-cma-pin-inference-geo/">处理受监管数据的智能体在发布前必须回答一个问题：它的模型请求会在哪里运行？如果在代理或运行手册中回答，保证就脱离了实际执行该约束的系统。</Card>
+<Card title="使用 MongoDB Atlas 和 Claude Managed Agents 构建欺诈审核智能体" href="/docs/claude-managed-agents/managed-agents-cma-with-mongodb-atlas/">本教程展示如何将 MongoDB Atlas 用作运行在 Claude Managed Agents（CMA）上的智能体的检索引擎、图存储和事实来源系统——仅使用 CMA 的标准模式（自定义工具和 MCP 工具集），无需平台级 MongoDB 集成。可运行的辅助代码位于本 notebook 旁边的 mongodb_on…</Card>
+<Card title="使用 Claude 检查智能体会话中的安全问题" href="/docs/claude-managed-agents/managed-agents-cma-agent-security-review/">智能体会在无人值守的情况下工作。事后查看它们做了什么，可以发现你的网络限制、权限策略和凭据设置在哪些方面比你原本设想的更宽松。</Card>
+<Card title="使用动态工作流进行梦境整理" href="/docs/claude-managed-agents/managed-agents-cma-dreaming-with-a-dynamic-workflow/">你的智能体会运行许多会话，而每个会话启动时都一无所知。梦境整理是在后台进行的一轮处理，它回顾过去的对话记录和笔记，借助后见之明改进未来会话读取的记忆：它可以纠正后来证明有误的内容，构建更易于搜索的表示方式，并让重要信息触手可及。</Card>
+<Card title="使用 Claude Managed Agents 打通代码审查瓶颈" href="/docs/claude-managed-agents/managed-agents-cma-review-pull-requests/"></Card>
+</CardGrid>
