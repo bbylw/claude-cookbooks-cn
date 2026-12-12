@@ -9,6 +9,7 @@ type SortMode = 'registry' | 'date-desc' | 'date-asc' | 'title';
 const counts = new Map<string, number>();
 for (const r of RECIPES) for (const c of r.categories) counts.set(c, (counts.get(c) ?? 0) + 1);
 const cats = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+const REGISTRY_INDEX = new Map(RECIPES.map((r, i) => [r.path, i + 1] as const));
 
 function esc(s: string) {
   return s.replace(/[&<>"']/g, (c) =>
@@ -84,15 +85,15 @@ function filtered() {
 
 function renderChips() {
   els.chips.innerHTML = [
-    `<li><button type="button" class="chip ${state.cat === '全部' ? 'active' : ''}" data-cat="全部" aria-pressed="${state.cat === '全部'}"><span>全部</span><span class="n">${RECIPES.length}</span></button></li>`,
+    `<li><button type="button" class="chip ${state.cat === '全部' ? 'active' : ''}" data-cat="全部" aria-pressed="${state.cat === '全部'}"><span>全部</span><span class="dots" aria-hidden="true"></span><span class="n">${RECIPES.length}</span></button></li>`,
     ...cats.map(
       ([c, n]) =>
-        `<li><button type="button" class="chip ${state.cat === c ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${state.cat === c}"><span>${esc(CATEGORY_ZH[c] ?? c)}</span><span class="n">${n}</span></button></li>`,
+        `<li><button type="button" class="chip ${state.cat === c ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${state.cat === c}"><span>${esc(CATEGORY_ZH[c] ?? c)}</span><span class="dots" aria-hidden="true"></span><span class="n">${n}</span></button></li>`,
     ),
   ].join('');
 }
 
-function cardHtml(r: (typeof RECIPES)[number], i: number) {
+function cardHtml(r: (typeof RECIPES)[number], i: number, no: number) {
   const segments = crumb(r.path);
   const crumbText = segments
     .map((seg, i) =>
@@ -101,22 +102,26 @@ function cardHtml(r: (typeof RECIPES)[number], i: number) {
         : `<span>${esc(seg)}</span>`,
     )
     .join('<span class="sep" aria-hidden="true">/</span>');
+  const noText = String(no).padStart(2, '0');
   return `
-<li class="card" style="--i:${i}">
-  <div class="card-meta">
-    ${r.categories.map((c, i) => `<span class="tag ${i ? 'blue' : ''}">${esc(CATEGORY_ZH[c] ?? c)}</span>`).join('')}
-    ${r.date ? `<time datetime="${esc(r.date)}">${esc(r.date)}</time>` : ''}
+<li class="entry" style="--i:${i}">
+  <span class="entry-no" aria-hidden="true">${noText}</span>
+  <div class="entry-main">
+    <h3><a class="entry-title" href="${esc(recipeUrl(r.path))}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+    <p class="entry-desc">${esc(r.description)}</p>
+    <p class="entry-path" aria-label="路径：${esc(r.path)}">${crumbText}</p>
   </div>
-  <h3><a class="card-title-link" href="${esc(recipeUrl(r.path))}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
-  <p>${esc(r.description)}</p>
-  <p class="card-path" aria-label="路径：${esc(r.path)}">${crumbText}</p>
+  <div class="entry-meta">
+    ${r.date ? `<time datetime="${esc(r.date)}">${esc(r.date)}</time>` : ''}
+    ${r.categories.map((c, ci) => `<span class="tag ${ci ? 'blue' : ''}">${esc(CATEGORY_ZH[c] ?? c)}</span>`).join('')}
+  </div>
 </li>`;
 }
 
 function renderGrid() {
   const list = filtered();
   const visible = list.slice(0, state.shown);
-  els.grid.innerHTML = visible.map(cardHtml).join('');
+  els.grid.innerHTML = visible.map((r, i) => cardHtml(r, i, REGISTRY_INDEX.get(r.path) ?? i + 1)).join('');
   els.empty.hidden = list.length !== 0;
   const activeLabel =
     state.cat === '全部' ? '' : ` · ${CATEGORY_ZH[state.cat] ?? state.cat}`;
@@ -205,8 +210,7 @@ document.getElementById('search-form')?.addEventListener('submit', (e) => {
 
 render();
 
-// Header shadow + back-to-top, one passive listener
-const header = document.querySelector('.site-header');
+// Back-to-top button visibility, passive scroll listener
 const toTop = document.getElementById('to-top');
 let ticking = false;
 addEventListener(
@@ -215,9 +219,7 @@ addEventListener(
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const y = scrollY;
-      header?.classList.toggle('scrolled', y > 8);
-      toTop?.classList.toggle('show', y > 600);
+      toTop?.classList.toggle('show', scrollY > 600);
       ticking = false;
     });
   },
