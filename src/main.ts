@@ -92,7 +92,7 @@ function renderChips() {
   ].join('');
 }
 
-function cardHtml(r: (typeof RECIPES)[number]) {
+function cardHtml(r: (typeof RECIPES)[number], i: number) {
   const segments = crumb(r.path);
   const crumbText = segments
     .map((seg, i) =>
@@ -102,7 +102,7 @@ function cardHtml(r: (typeof RECIPES)[number]) {
     )
     .join('<span class="sep" aria-hidden="true">/</span>');
   return `
-<li class="card">
+<li class="card" style="--i:${i}">
   <div class="card-meta">
     ${r.categories.map((c, i) => `<span class="tag ${i ? 'blue' : ''}">${esc(CATEGORY_ZH[c] ?? c)}</span>`).join('')}
     ${r.date ? `<time datetime="${esc(r.date)}">${esc(r.date)}</time>` : ''}
@@ -204,3 +204,23 @@ document.getElementById('search-form')?.addEventListener('submit', (e) => {
 });
 
 render();
+
+// Header shadow + back-to-top, one passive listener
+const header = document.querySelector('.site-header');
+const toTop = document.getElementById('to-top');
+let ticking = false;
+addEventListener(
+  'scroll',
+  () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      header?.classList.toggle('scrolled', y > 8);
+      toTop?.classList.toggle('show', y > 600);
+      ticking = false;
+    });
+  },
+  { passive: true },
+);
+toTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
