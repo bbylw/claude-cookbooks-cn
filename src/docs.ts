@@ -6,8 +6,11 @@ import {
   SEARCH_TEXT,
   cats,
   catHref,
+  displayDesc,
+  displayTitle,
+  docHref,
   esc,
-  recipeUrl,
+  hasTranslation,
   tagsHtml,
   type Recipe,
 } from './shared.ts';
@@ -78,7 +81,7 @@ function filtered() {
   );
   if (state.sort === 'date-desc') list = [...list].sort((a, b) => b.date.localeCompare(a.date));
   else if (state.sort === 'date-asc') list = [...list].sort((a, b) => a.date.localeCompare(b.date));
-  else if (state.sort === 'title') list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+  else if (state.sort === 'title') list = [...list].sort((a, b) => displayTitle(a).localeCompare(displayTitle(b), 'zh-CN'));
   return list;
 }
 
@@ -105,16 +108,20 @@ function updateSideNav() {
 
 function docHtml(r: Recipe, no: number) {
   const file = r.path.split('/').pop() ?? r.path;
+  const zh = hasTranslation(r);
+  const external = !zh;
   return `
 <li class="doc-item">
   <span class="doc-no" aria-hidden="true">${String(no).padStart(2, '0')}</span>
   <div class="doc-main">
-    <h3><a class="doc-title" href="${esc(recipeUrl(r.path))}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
-    <p class="doc-desc">${esc(r.description)}</p>
+    <h3><a class="doc-title" href="${esc(docHref(r))}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(displayTitle(r))}</a></h3>
+    ${zh ? `<p class="doc-en" lang="en">${esc(r.title)}</p>` : ''}
+    <p class="doc-desc">${esc(displayDesc(r))}</p>
     <p class="doc-path" aria-label="路径：${esc(r.path)}">${esc(file)}</p>
   </div>
   <div class="doc-meta">
     ${r.date ? `<time datetime="${esc(r.date)}">${esc(r.date)}</time>` : ''}
+    <span class="doc-state">${zh ? '中文全文' : '原文（GitHub）'}</span>
     <span class="doc-tags">${tagsHtml(r)}</span>
   </div>
 </li>`;

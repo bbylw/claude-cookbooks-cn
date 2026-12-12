@@ -2,6 +2,7 @@ import { defineConfig } from 'vite-plus';
 import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { renderArticles } from './src/article-plugin.mjs';
 
 export default defineConfig({
   base: './',
@@ -69,6 +70,7 @@ export default defineConfig({
         write(resolve(process.cwd(), 'dist/sitemap.xml'), sitemap);
       },
     },
+    renderArticles(),
   ],
 });
 

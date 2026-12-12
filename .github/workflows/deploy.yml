@@ -59,6 +59,9 @@ jobs:
           grep -q "application/ld+json" dist/index.html
           grep -q 'id="side-nav"' dist/docs.html
           grep -q 'id="grid"' dist/docs.html
+          test -d dist/docs
+          find dist/docs -name index.html | grep -q .
+          grep -q 'article-body' dist/docs/*/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
