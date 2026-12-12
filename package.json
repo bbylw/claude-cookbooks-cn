@@ -1,0 +1,19 @@
+{
+  "name": "claude-cookbooks-cn",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "sync": "node scripts/sync-upstream.mjs"
+  },
+  "devDependencies": {
+    "vite-plus": "1.10.0"
+  }
+}
