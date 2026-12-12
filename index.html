@@ -3,12 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude 食谱 — 开发者实战指南</title>
+<title>Claude 食谱 — Claude API 开发者实战指南</title>
+<meta name="description" content="跟随上游 anthropics/claude-cookbooks 同步的中文导航站，共 102 篇食谱：分类、RAG、工具使用、Agent SDK、多模态与高级技术。">
+<meta name="theme-color" content="#0e0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4845a'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' text-anchor='middle' fill='%230e0e11'%3EC%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude 食谱">
+<meta property="og:title" content="Claude 食谱 — Claude API 开发者实战指南">
+<meta property="og:description" content="跟随上游 anthropics/claude-cookbooks 同步的中文导航站，共 102 篇食谱。">
+<meta property="og:image" content="./og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 食谱 — Claude API 开发者实战指南">
+<meta name="twitter:description" content="跟随上游同步的 102 篇 Claude 食谱中文导航。">
+<meta name="twitter:image" content="./og.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Claude 食谱","description":"Claude API 开发者实战指南，跟随上游 anthropics/claude-cookbooks 同步。","inLanguage":"zh-CN"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<!-- __CSS__ -->
 </head>
 <body>
-<div id="app"></div>
-<script type="module" src="/src/main.ts"></script>
+<a class="skip-link" href="#recipes">跳到食谱目录</a>
+<div id="app">
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">开源项目 · 跟随上游 anthropics/claude-cookbooks</div>
+      <h1>Claude <span>食谱</span></h1>
+      <p class="hero-desc">面向开发者的 Claude API 实战指南。提供可复制的代码片段与完整示例，助你快速将 AI 能力集成到自己的项目中。</p>
+      <div class="hero-actions">
+        <a href="https://www.anthropic.com" class="btn btn-primary" target="_blank" rel="noopener">获取 API 密钥</a>
+        <a href="https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals" class="btn btn-secondary" target="_blank" rel="noopener">📘 基础课程</a>
+        <a href="https://github.com/anthropics/claude-cookbooks" class="btn btn-secondary" target="_blank" rel="noopener">查看上游源码</a>
+      </div>
+      <p class="hero-meta">快照：2026-12-09（上游 <code>5484c26</code>）· 分类与搜索支持链接分享</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="stat-recipes">102</div><div class="stat-label">食谱（与上游 registry 同步）</div></div>
+      <div class="stat"><div class="stat-num" id="stat-cats">14</div><div class="stat-label">主题分类</div></div>
+      <div class="stat"><div class="stat-num">Agent SDK</div><div class="stat-label">新增：智能体与托管智能体</div></div>
+      <div class="stat"><div class="stat-num">2026-12-09</div><div class="stat-label">上游快照日期</div></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="prereq reveal">
+      <div class="prereq-content">
+        <h2>开始之前</h2>
+        <p>为了充分利用食谱中的示例，你需要准备以下内容。虽然代码示例主要使用 Python 编写，但概念可以适配到任何编程语言。</p>
+      </div>
+      <div class="prereq-steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text">在 <a href="https://www.anthropic.com" target="_blank" rel="noopener">Anthropic</a> 注册获取 Claude API 密钥</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text">安装 Python 环境与 anthropic SDK，按各食谱说明配置</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text">学习 <a href="https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals" target="_blank" rel="noopener">API 基础课程</a> 打好基础</div></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="recipes" aria-labelledby="recipes-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label">食谱目录</div>
+          <h2 class="section-title" id="recipes-title">全部食谱</h2>
+          <p class="section-desc">与上游 <a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">anthropics/claude-cookbooks</a> 的 registry.yaml 同步。点击卡片跳转上游查看笔记本。</p>
+        </div>
+
+        <div class="catalog reveal">
+          <div class="toolbar">
+            <label class="visually-hidden" for="search">搜索食谱</label>
+            <input class="search" id="search" type="search" placeholder="搜索标题、描述或路径…（按 / 快速定位）" autocomplete="off" spellcheck="false">
+            <label class="visually-hidden" for="sort">排序方式</label>
+            <select class="sort" id="sort">
+              <option value="registry" selected>上游顺序</option>
+              <option value="date-desc">日期：新到旧</option>
+              <option value="date-asc">日期：旧到新</option>
+              <option value="title">标题 A–Z</option>
+            </select>
+            <button class="btn btn-secondary btn-small" id="clear" type="button" hidden>清除筛选</button>
+          </div>
+
+          <div class="chips" id="chips" role="group" aria-label="按分类筛选"></div>
+
+          <p class="count" id="count" role="status" aria-live="polite"></p>
+          <div class="cards-grid" id="grid"></div>
+          <p class="section-desc empty" id="empty" hidden>没有匹配的食谱，请换个关键词或分类。</p>
+
+          <div class="more-row" id="more-row" hidden>
+            <button class="btn btn-secondary" id="more" type="button">显示更多</button>
+            <span class="more-note" id="more-note"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="resources-title">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">资源</div>
+          <h2 class="section-title" id="resources-title">深入探索</h2>
+          <p class="section-desc">更多资源帮助你提升与 Claude 的开发体验。</p>
+        </div>
+        <div class="resources-grid">
+          <a href="https://docs.claude.com/claude/docs/guide-to-anthropics-prompt-engineering-resources" class="resource-card reveal" target="_blank" rel="noopener"><span class="resource-tag">文档</span><h3>开发者文档</h3><p>Anthropic 官方开发者文档，涵盖 API 参考、指南与最佳实践。</p></a>
+          <a href="https://support.anthropic.com" class="resource-card reveal" target="_blank" rel="noopener"><span class="resource-tag">支持</span><h3>支持中心</h3><p>获取技术支持、常见问题解答与故障排除指导。</p></a>
+          <a href="https://www.anthropic.com/discord" class="resource-card reveal" target="_blank" rel="noopener"><span class="resource-tag">社区</span><h3>Discord 社区</h3><p>加入开发者社区，交流经验、分享项目与获取灵感。</p></a>
+          <a href="https://github.com/aws-samples/anthropic-on-aws" class="resource-card reveal" target="_blank" rel="noopener"><span class="resource-tag">云服务</span><h3>AWS 上的 Anthropic</h3><p>探索在 AWS 基础设施上使用 Claude 的示例和解决方案。</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="contrib-title">
+      <div class="container">
+        <div class="prereq reveal cta">
+          <div class="section-label">开源协作</div>
+          <h2 id="contrib-title">参与贡献</h2>
+          <p>Claude 食谱依靠开发者社区的贡献而蓬勃发展。无论是提交想法、修复拼写错误、添加新指南还是改进现有内容，你的贡献都让这个资源对每个人更有价值。</p>
+          <div class="hero-actions cta-actions">
+            <a href="https://github.com/anthropics/anthropic-cookbook/issues" class="btn btn-primary" target="_blank" rel="noopener">提交想法</a>
+            <a href="https://github.com/anthropics/claude-cookbooks" class="btn btn-secondary" target="_blank" rel="noopener">查看源码</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">Claude 食谱</div>
+        <div class="footer-links">
+          <a href="https://www.anthropic.com" target="_blank" rel="noopener">Anthropic</a>
+          <a href="https://docs.claude.com" target="_blank" rel="noopener">文档</a>
+          <a href="https://www.anthropic.com/discord" target="_blank" rel="noopener">Discord</a>
+          <a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <p class="footer-note">中文导航站，跟随上游持续同步。食谱内容版权归 Anthropic 所有，见仓库 LICENSE。</p>
+    </div>
+  </footer>
+</div>
+
+<noscript>
+  <div class="container" style="padding:2rem 1.25rem 4rem;">
+    <p>本站需要启用 JavaScript 才能搜索和筛选 102 篇食谱。你也可以<a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">直接前往上游仓库</a>浏览完整目录。</p>
+  </div>
+</noscript>
+<script type="module" src="./src/main.ts"></script>
 </body>
 </html>

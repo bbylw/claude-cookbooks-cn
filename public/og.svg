@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0e0e11"/>
+  <circle cx="1020" cy="90" r="320" fill="#d4845a" opacity="0.25"/>
+  <circle cx="100" cy="560" r="220" fill="#6a9bcc" opacity="0.14"/>
+  <text x="90" y="300" font-family="Arial, sans-serif" font-size="120" font-weight="bold" fill="#e8e6e0">Claude Cookbooks</text>
+  <text x="90" y="395" font-family="Arial, sans-serif" font-size="54" fill="#d4845a">102 recipes for building with Claude</text>
+  <text x="90" y="480" font-family="Arial, sans-serif" font-size="36" fill="#8a8a96">github.com/anthropics/claude-cookbooks</text>
+</svg>
