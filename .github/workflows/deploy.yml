@@ -59,6 +59,11 @@ jobs:
           grep -q 'id="search"' dist/index.html
           grep -q 'id="grid"' dist/index.html
 
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
   # Deployment job
   deploy:
     name: Deploy to GitHub Pages
