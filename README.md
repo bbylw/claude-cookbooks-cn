@@ -2,8 +2,6 @@
 
 Claude 食谱提供代码和指南，旨在帮助开发者使用 Claude 进行构建，提供可复制的代码片段，您可以轻松集成到自己的项目中。
 
-本仓库是上游 [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) 的中文导航站，跟随上游更新。站点数据来自上游 `registry.yaml`（快照：2026-12-09，上游提交 `5484c26`，共 102 篇食谱）。
-
 ## 前置条件
 
 为了充分利用本食谱中的示例，您需要一个 Claude API 密钥（[在此免费注册](https://www.anthropic.com)）。
@@ -26,65 +24,49 @@ Claude 食谱依靠开发者社区的贡献而蓬勃发展。我们重视您的�
 
 为了避免重复劳动，请在贡献之前查看现有的问题和拉取请求。
 
-如果您对新示例或指南有想法，请在[问题页面](https://github.com/anthropics/anthropic-cookbook/issues)上分享。贡献指南见上游 [CONTRIBUTING.md](https://github.com/anthropics/claude-cookbooks/blob/main/CONTRIBUTING.md)。
+如果您对新示例或指南有想法，请在[问题页面](https://github.com/anthropics/anthropic-cookbook/issues)上分享。
 
-## 食谱目录（与上游同步）
-
-完整目录见站点首页（按上游 `registry.yaml` 生成）。主要分组：
+## 食谱目录
 
 ### 能力
 
-- [分类](https://github.com/anthropics/claude-cookbooks/tree/main/capabilities/classification)
-- [检索增强生成](https://github.com/anthropics/claude-cookbooks/tree/main/capabilities/retrieval_augmented_generation)
-- [摘要](https://github.com/anthropics/claude-cookbooks/tree/main/capabilities/summarization)
-- [上下文检索](https://github.com/anthropics/claude-cookbooks/tree/main/capabilities/contextual-embeddings)
-- [知识图谱](https://github.com/anthropics/claude-cookbooks/tree/main/capabilities/knowledge_graph)
-- [内容审核策略](https://github.com/anthropics/claude-cookbooks/tree/main/capabilities/content_moderation)
-- [文本转 SQL](https://github.com/anthropics/claude-cookbooks/tree/main/capabilities/text_to_sql)
+- [分类](https://github.com/anthropics/anthropic-cookbook/tree/main/capabilities/classification)：探索使用 Claude 进行文本和数据分类的技术。
+- [检索增强生成](https://github.com/anthropics/anthropic-cookbook/tree/main/capabilities/retrieval_augmented_generation)：学习如何利用外部知识增强 Claude 的响应。
+- [摘要](https://github.com/anthropics/anthropic-cookbook/tree/main/capabilities/summarization)：发现使用 Claude 进行有效文本摘要的技术。
 
 ### 工具使用和集成
 
-- [工具使用](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)
-- [Claude Agent SDK](https://github.com/anthropics/claude-cookbooks/tree/main/claude_agent_sdk)
-- [Claude Managed Agents](https://github.com/anthropics/claude-cookbooks/tree/main/managed_agents)
-- [智能体模式](https://github.com/anthropics/claude-cookbooks/tree/main/patterns)
-- [技能](https://github.com/anthropics/claude-cookbooks/tree/main/skills)
+- [工具使用](https://github.com/anthropics/anthropic-cookbook/tree/main/tool_use)：学习如何将 Claude 与外部工具和函数集成以扩展其能力。
+  - [客户服务代理](https://github.com/anthropics/anthropic-cookbook/blob/main/tool_use/customer_service_agent.ipynb)
+  - [计算器集成](https://github.com/anthropics/anthropic-cookbook/blob/main/tool_use/calculator_tool.ipynb)
+  - [SQL 查询](https://github.com/anthropics/anthropic-cookbook/blob/main/misc/how_to_make_sql_queries.ipynb)
+
+### 第三方集成
+
+- [检索增强生成](https://github.com/anthropics/anthropic-cookbook/tree/main/third_party)：使用外部数据源补充 Claude 的知识。
+  - [向量数据库（Pinecone）](https://github.com/anthropics/anthropic-cookbook/blob/main/third_party/Pinecone/rag_using_pinecone.ipynb)
+  - [网页](https://github.com/anthropics/anthropic-cookbook/blob/main/misc/read_web_pages_with_haiku.ipynb)
+- [使用 Voyage AI 进行嵌入](https://github.com/anthropics/anthropic-cookbook/blob/main/third_party/VoyageAI/how_to_create_embeddings.md)
 
 ### 多模态能力
 
-- [Claude 视觉能力](https://github.com/anthropics/claude-cookbooks/tree/main/multimodal)
+- [Claude 视觉能力](https://github.com/anthropics/anthropic-cookbook/tree/main/multimodal)：
+  - [图像入门](https://github.com/anthropics/anthropic-cookbook/blob/main/multimodal/getting_started_with_vision.ipynb)
+  - [视觉最佳实践](https://github.com/anthropics/anthropic-cookbook/blob/main/multimodal/best_practices_for_vision.ipynb)
+  - [解读图表和图形](https://github.com/anthropics/anthropic-cookbook/blob/main/multimodal/reading_charts_graphs_powerpoints.ipynb)
+  - [从表单中提取内容](https://github.com/anthropics/anthropic-cookbook/blob/main/multimodal/how_to_transcribe_text.ipynb)
+- [使用 Claude 生成图像](https://github.com/anthropics/anthropic-cookbook/blob/main/misc/illustrated_responses.ipynb)：将 Claude 与 Stable Diffusion 结合使用进行图像生成。
 
 ### 高级技术
 
-- [扩展思考](https://github.com/anthropics/claude-cookbooks/tree/main/extended_thinking)
-- [成本优化](https://github.com/anthropics/claude-cookbooks/tree/main/cost_optimization/cost_optimization.ipynb)
-- [延迟优化](https://github.com/anthropics/claude-cookbooks/tree/main/latency_optimization/latency_optimization.ipynb)
-- [评估](https://github.com/anthropics/claude-cookbooks/tree/main/evals)
-- [可观测性](https://github.com/anthropics/claude-cookbooks/tree/main/observability)
-- [微调（Bedrock）](https://github.com/anthropics/claude-cookbooks/tree/main/finetuning)
-
-## 本地开发
-
-技术栈：Vite+（`vite-plus`，含 Vite 8 + Rolldown）+ pnpm。版本以 `package.json` 的 `devDependencies` 与 `packageManager` 字段为准（pnpm 12.29.0、vite-plus 1.10.0）。
-
-```bash
-corepack enable        # 启用 pnpm（或直接安装 pnpm）
-pnpm install
-pnpm dev               # vp dev，默认端口 3000
-```
-
-从上游同步最新目录（重新生成 `src/data.ts`）：
-
-```bash
-pnpm sync
-```
-
-构建：
-
-```bash
-pnpm build             # vp build，输出 dist/
-pnpm preview           # 预览构建结果
-```
+- [子智能体](https://github.com/anthropics/anthropic-cookbook/blob/main/multimodal/using_sub_agents.ipynb)：学习如何将 Haiku 作为子智能体与 Opus 结合使用。
+- [上传 PDF 到 Claude](https://github.com/anthropics/anthropic-cookbook/blob/main/misc/pdf_upload_summarization.ipynb)：解析 PDF 并将其作为文本传递给 Claude。
+- [自动化评估](https://github.com/anthropics/anthropic-cookbook/blob/main/misc/building_evals.ipynb)：使用 Claude 自动化提示评估过程。
+- [启用 JSON 模式](https://github.com/anthropics/anthropic-cookbook/blob/main/misc/how_to_enable_json_mode.ipynb)：确保 Claude 输出一致的 JSON。
+- [创建审核过滤器](https://github.com/anthropics/anthropic-cookbook/blob/main/misc/building_moderation_filter.ipynb)：使用 Claude 为您的应用程序创建内容审核过滤器。
+- [提示缓存](https://github.com/anthropics/anthropic-cookbook/blob/main/misc/prompt_caching.ipynb)：学习使用 Claude 进行高效提示缓存的技术。
+- [成本优化](https://github.com/anthropics/anthropic-cookbook/blob/main/cost_optimization/cost_optimization.ipynb)：通过一个智能体的成本优化清单进行实践，测量通过率和每个任务的成本，找到帕累托最优配置。
+- [延迟优化](https://github.com/anthropics/anthropic-cookbook/blob/main/latency_optimization/latency_optimization.ipynb)：通过一个智能体的延迟优化手段进行实践，测量首 token 时间、任务耗时和准确率，找到满足质量要求的最快配置。
 
 ## 其他资源
 
