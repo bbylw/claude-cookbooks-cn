@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Install, check and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node and pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check toolchain versions
+        run: |
+          node --version
+          pnpm --version
+          pnpm exec vp --version
+
+      - name: Build
+        run: pnpm build
+
+      - name: Smoke test build output
+        run: |
+          test -f dist/index.html
+          test -f dist/assets/*.css
+          test -f dist/assets/*.js
+          grep -q "Claude" dist/index.html
