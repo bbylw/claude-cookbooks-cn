@@ -14,7 +14,7 @@
 
 在 Claude Sonnet 5.5 上，思考是**自适应的**：你可以传入 `thinking={"type": "adaptive"}`（省略 `thinking` 时这也是默认值），由模型决定每个请求需要思考多少。你可以通过 `output_config={"effort": ...}`（`"low"`、`"medium"`、`"high"`、`"xhigh"` 或 `"max"`；默认值为 `"high"`）来控制思考力度，而不是设置令牌预算。此模型不接受较早版本的 `{"type": "enabled", "budget_tokens": N}` 形式。如需了解扩展思考的更多信息，请参阅我们的[文档](https://platform.claude.com/docs/en/build-with-claude/thinking)。
 
-## 设置
+## 设置 {#setup}
 
 首先，安装所需的软件包并设置环境。
 
@@ -62,7 +62,7 @@ def count_tokens(messages):
 ```
 
 
-## 基本示例
+## 基本示例 {#basic-example}
 
 先从一个基本示例开始，看看扩展思考如何发挥作用。
 
@@ -95,7 +95,7 @@ basic_thinking_example()
 ```
 
 
-## 使用扩展思考进行流式传输
+## 使用扩展思考进行流式传输 {#streaming-with-extended-thinking}
 
 此示例展示如何处理带有思考内容的流式传输：
 
@@ -150,7 +150,7 @@ streaming_with_thinking()
 ```
 
 
-## 令牌计数与上下文窗口管理
+## 令牌计数与上下文窗口管理 {#token-counting-and-context-window-management}
 
 此示例演示如何跟踪使用扩展思考时的令牌用量，以及 `effort` 设置如何改变 Claude 的思考量：
 
@@ -230,7 +230,7 @@ token_counting_example()
 ```
 
 
-## 了解经过编辑的思考内容块
+## 了解经过编辑的思考内容块 {#understanding-redacted-thinking-blocks}
 
 有时，安全系统会标记 Claude 的内部推理。发生这种情况时，我们会对部分或全部 `thinking` 块进行加密，并以 `redacted_thinking` 块的形式返回。将这些经过编辑的思考内容块传回 API 时，它们会被解密，使 Claude 能够在不丢失上下文的情况下继续回复。
 
@@ -278,7 +278,7 @@ redacted_thinking_example()
 ```
 
 
-## 处理错误情况
+## 处理错误情况 {#handling-error-cases}
 
 使用扩展思考时，请注意以下几点：
 

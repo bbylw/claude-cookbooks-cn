@@ -45,7 +45,7 @@ def extract(text: str):
         if not title_done:
             m = re.match(r"^#\s+(.+)$", line)
             if m:
-                title = m.group(1).strip()
+                title = re.sub(r"\s*\{#[^}]+\}\s*$", "", m.group(1)).strip()
                 title_done = True
             continue
         stripped = line.strip()

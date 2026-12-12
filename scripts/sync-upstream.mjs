@@ -27,32 +27,52 @@ function parseRegistry(text) {
   const items = [];
   let cur = null;
   let inCats = false;
+  let field = null; // 'title' | 'description' while accumulating a scalar
+  let quote = null; // opening quote char of the current scalar, if any
+  const flush = () => {
+    if (!cur || !field) return;
+    cur[field] = unquote(cur[field]);
+    field = null; quote = null;
+  };
   for (const raw of text.split('\n')) {
     if (raw.trim() === '' || raw.startsWith('#')) continue;
     if (raw.startsWith('- title:')) {
+      flush();
       cur = { title: '', description: '', path: '', categories: [], date: '' };
       items.push(cur);
-      cur.title = unquote(raw.slice('- title:'.length).trim());
       inCats = false;
+      const rest = raw.slice('- title:'.length).trim();
+      field = 'title';
+      quote = rest.startsWith("'") || rest.startsWith('"') ? rest[0] : null;
+      cur.title = rest;
+      if (quote && rest.length > 1 && rest.endsWith(quote) && !rest.endsWith("\\" + quote)) flush();
     } else if (!cur) continue;
     else if (/^\s+description:/.test(raw)) {
-      cur.description = unquote(raw.replace(/^\s+description:\s*/, ''));
+      flush();
       inCats = false;
+      const rest = raw.replace(/^\s+description:\s*/, '').trim();
+      field = 'description';
+      quote = rest.startsWith("'") || rest.startsWith('"') ? rest[0] : null;
+      cur.description = rest;
+      if (quote && rest.length > 1 && rest.endsWith(quote) && !rest.endsWith("\\" + quote)) flush();
     } else if (/^\s+path:/.test(raw)) {
-      cur.path = unquote(raw.replace(/^\s+path:\s*/, ''));
-      inCats = false;
+      flush(); inCats = false;
+      cur.path = unquote(raw.replace(/^\s+path:\s*/, '').trim());
     } else if (/^\s+date:/.test(raw)) {
-      cur.date = unquote(raw.replace(/^\s+date:\s*/, ''));
-      inCats = false;
+      flush(); inCats = false;
+      cur.date = unquote(raw.replace(/^\s+date:\s*/, '').trim());
     } else if (/^\s+categories:/.test(raw)) {
-      inCats = true;
-    } else if (inCats && /^\s+-\s/.test(raw)) {
-      cur.categories.push(unquote(raw.replace(/^\s+-\s*/, '')));
-    } else if (/^\s+description:\s*$/.test(raw) || (/^\s{4,}\S/.test(raw) && cur.description && !inCats)) {
-      // folded continuation lines of description
-      cur.description += ' ' + raw.trim();
+      flush(); inCats = true;
+    } else if (/^\s+-\s/.test(raw)) {
+      flush();
+      if (inCats) cur.categories.push(unquote(raw.replace(/^\s+-\s*/, '').trim()));
+    } else if (field && /^\s+\S/.test(raw)) {
+      const cont = raw.trim();
+      cur[field] += (cur[field] ? ' ' : '') + cont;
+      if (quote && cont.endsWith(quote)) flush();
     }
   }
+  flush();
   return items.filter((i) => i.path);
 }
 

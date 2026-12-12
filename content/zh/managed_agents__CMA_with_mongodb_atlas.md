@@ -122,7 +122,7 @@ print(
 ```
 
 
-## 1. 将 MongoDB 连接到托管智能体
+## 1. 将 MongoDB 连接到托管智能体 {#1-connect-mongodb-to-a-managed-agent}
 
 智能体循环和沙箱由 **Anthropic 托管**——这就是“托管”的含义。你唯一需要托管的是通往 MongoDB 的**数据路径**。无论采用哪条路径，MongoDB 凭据都保留在边界的*你这一侧*：它绝不会进入智能体上下文、云沙箱环境，或智能体可读取的文件。
 
@@ -258,7 +258,7 @@ print("archived the demo agent / environment / session; dropped the notes collec
 
 一句话概括权衡：**路径 A** 将查询集限制为固定范围，并让密钥留在你的后端（最安全的默认选择）；**路径 B** 让沙箱直接访问；**路径 C** 为智能体提供最广泛的查询能力，但需要运行服务器。拿不准时，选择路径 A。
 
-## 2. 检索：四种模式，一个引擎
+## 2. 检索：四种模式，一个引擎 {#2-retrieve-four-patterns-one-engine}
 
 智能体的依据是否充分，取决于检索的质量。这里将四种 MongoDB 检索模式**单独展示**——构建器是什么、返回什么——方便你将任一模式直接用于自己的智能体工具。每种模式都是普通的聚合管道构建器；第 3 节中的智能体会通过工具调用这些相同的函数。
 
@@ -500,7 +500,7 @@ print(
 
 **根据你的领域调整这些模式。** 每个构建器都是通用结构：使用任意模型为文本生成 embedding，并将 `build_vector_pipeline` 指向相应字段；设置全文搜索的可搜索路径；调整 `$rankFusion` 输入权重，以侧重语义或词法搜索；将图的 `connectFromField`/`connectToField` 改成你的关系字段（引文、组织架构、供应链）。四个构建器都在上方单元格中定义，可直接提取到自己的项目中。
 
-## 3. 端到端智能体：人在回路的欺诈审核
+## 3. 端到端智能体：人在回路的欺诈审核 {#3-the-end-to-end-agent-human-in-the-loop-fraud-review}
 
 现在将所有部分组合起来。一个 Managed Agent 审核被标记的交易，基于第 2 节中的 MongoDB 信号（通过路径 A 往返流程封装成**自定义工具**）为每条建议提供依据，并在有风险的案件上暂停等待人工处理。决策和只追加的审计记录会写回同一个集群。
 
@@ -1059,7 +1059,7 @@ print("\nself-check OK")
 ```
 
 
-## 4. 将 MongoDB Atlas 用作事实来源系统和审计主干
+## 4. 将 MongoDB Atlas 用作事实来源系统和审计主干 {#4-mongodb-atlas-as-the-system-of-record-and-audit-backbone}
 
 退后一步，看看本次运行的状态存放在哪里：智能体执行的所有操作都会持久保存在它检索数据的同一个集群中。这就是单一引擎在写入侧带来的优势——`transactions` 是操作记录（每个案件都会从 `pending` 变为 `approved` 或 `rejected`），`transaction_decisions` 保存不可变的判定，`audit_events` 是只追加的记录，而 `mandate_receipts` 用于检测双重支付。下面以一个案件为例，展示端到端流程：
 
@@ -1108,7 +1108,7 @@ print("archived session + environment; closed MongoDB connection")
 ```
 
 
-## 5. 回顾
+## 5. 回顾 {#5-recap}
 
 你已将 MongoDB Atlas 连接到 Claude Managed Agent，并在同一个构建中让它从建立连接扩展到成为事实来源系统：
 

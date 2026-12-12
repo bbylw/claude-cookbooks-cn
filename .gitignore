@@ -1,2 +1,15 @@
 node_modules/
 dist/
+.DS_Store
+
+# Translation pipeline intermediates (regenerable from content/raw + upstream).
+# Only content/zh/ is the committed source of truth.
+content/raw/
+content/clean/
+content/code-store/
+content/code-store2/
+content/prose/
+content/prose2/
+content/prose2-chunks/
+content/zh-en/
+content/zh/_*.md

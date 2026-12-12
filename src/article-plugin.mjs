@@ -12,6 +12,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = JSON.parse(
   readFileSync(resolve(ROOT, 'src/translations-index.json'), 'utf8'),
 );
+// stem -> upstream heading anchors in document order (from the .ipynb source),
+// used to give translated headings ids that match in-page (#…) links.
+const ANCHORS = JSON.parse(
+  readFileSync(resolve(ROOT, 'src/upstream-anchors.json'), 'utf8'),
+);
 // upstream registry snapshot (title/desc/path/categories/date), same source as src/data.ts
 const DATA_TS = readFileSync(resolve(ROOT, 'src/data.ts'), 'utf8');
 const CATEGORY_ZH = JSON.parse(DATA_TS.split('\n').find((l) => l.includes('CATEGORY_ZH: Record<string, string> = ')).split('= ', 2)[1].replace(/;$/, ''));
@@ -32,6 +37,36 @@ function stemFor(path) {
 
 function recipeUrl(path) {
   return `${UPSTREAM}/blob/main/${path.split('/').map(encodeURIComponent).join('/')}`;
+}
+
+const SITE_BASE = 'https://w404.nyc.mn/claude-cookbooks-cn';
+
+// Resolve a relative link from this article's upstream path (e.g.
+// skills/notebooks/03_x.ipynb + ../assets/a.png -> skills/assets/a.png).
+function resolveUpstream(srcPath, url) {
+  const clean = url.replace(/^\.\//, '');
+  if (!srcPath) return clean;
+  const dir = srcPath.split('/').slice(0, -1);
+  const parts = [...dir];
+  for (const seg of clean.split('/')) {
+    if (seg === '' || seg === '.') continue;
+    if (seg === '..') parts.pop();
+    else parts.push(seg);
+  }
+  return parts.join('/');
+}
+
+function upstreamHref(srcPath, url) {
+  // Internal cross-references to other notebooks/chapters in this repo must
+  // stay in-site when a Chinese page exists; untranslated targets go to the
+  // upstream file. Data files (py/md/png/...) always go upstream.
+  const [pathPart, frag = ''] = url.split('#');
+  const resolved = resolveUpstream(srcPath, pathPart);
+  const targetStem = stemFor(resolved);
+  if (INDEX[targetStem]) {
+    return `../../docs/${INDEX[targetStem].slug}/${frag ? `#${frag}` : ''}`;
+  }
+  return `${UPSTREAM}/blob/main/${resolved.split('/').map(encodeURIComponent).join('/')}${frag ? `#${frag}` : ''}`;
 }
 
 function tagsHtml(r) {
@@ -132,17 +167,87 @@ export function renderArticles() {
         const zhDesc = meta.desc || recipe?.description || '';
         const md = readFileSync(resolve(zhDir, file), 'utf8');
         let html = marked.parse(md, { breaks: false, gfm: true });
-        // Relative links inside the article must resolve against the upstream repo,
-        // because the page now lives at /docs/<slug>/.
-        html = html.replace(/href="([^"#][^"]*)"/g, (m, url) => {
-          if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:')) return m;
-          const clean = url.replace(/^\.\//, '');
-          return `href="${UPSTREAM}/blob/main/${clean.split('/').map(encodeURIComponent).join('/')}"`;
+        // Add heading ids so in-page anchors (#setup etc.) work: marked emits
+        // no ids, and Chinese headings never match the upstream English
+        // anchors. Walk headings in document order together with the
+        // upstream prose2 headings (same order, EN text) and reuse the
+        // upstream anchor (explicit {#id} or GitHub-style slug) for each.
+        // Heading ids: marked emits none, and Chinese headings never match
+        // the upstream English anchors. Walk headings in document order
+        // together with the upstream headings (same order, EN text) and
+        // reuse the upstream anchor for each — unless the translation
+        // already carries an explicit {#id} (kept verbatim here because
+        // marked passes it through as text) or an id attribute. Duplicate
+        // upstream slugs (repeated section names) get -1, -2 suffixes the
+        // way GitHub does, so ids stay unique.
+        const upstreamAnchors = ANCHORS[stem] ?? [];
+        const seenAnchor = new Map();
+        const uniqueAnchor = (a) => {
+          if (!seenAnchor.has(a)) { seenAnchor.set(a, 0); return a; }
+          const n = seenAnchor.get(a) + 1;
+          seenAnchor.set(a, n);
+          return `${a}-${n}`;
+        };
+        {
+          let hIdx = -1;
+          html = html.replace(/<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/g, (m, lvl, attrs, inner) => {
+            hIdx += 1;
+            // The page template already renders the article title as its
+            // sole <h1>; drop the body's first <h1> (same title) and
+            // downgrade any later body <h1>s to <h2>.
+            if (lvl === '1' && hIdx === 0) return '';
+            const outLvl = lvl === '1' ? '2' : lvl;
+            if (/\bid=/.test(attrs)) return m;
+            // Explicit {#id} annotations in the translation are rendered
+            // by marked as literal text at the end of the heading. Honor
+            // them over the upstream slug: they are what in-page links use.
+            const explicit = inner.match(/\s*\{#([^}]+)\}\s*<\/h[1-6]>$/) || inner.match(/\{#([^}]+)\}\s*$/);
+            if (explicit) {
+              // First occurrence keeps the base id (in-page links point
+              // there); later duplicates get GitHub-style -1, -2 suffixes.
+              const base = explicit[1];
+              let id = base;
+              if (seenAnchor.has(base)) {
+                const n = (seenAnchor.get(base) ?? 0) + 1;
+                seenAnchor.set(base, n);
+                id = `${base}-${n}`;
+              } else {
+                seenAnchor.set(base, 0);
+              }
+              const stripped = inner.replace(/\s*\{#[^}]+\}\s*$/, '');
+              return `<h${outLvl}${attrs} id="${id.replace(/"/g, '&quot;')}">${stripped}</h${outLvl}>`;
+            }
+            const base = upstreamAnchors[hIdx];
+            if (!base) return m;
+            const anchor = uniqueAnchor(base);
+            return `<h${outLvl}${attrs} id="${anchor.replace(/"/g, '&quot;')}">${inner}</h${outLvl}>`;
+          });
+        }
+        // Remove redundant <a id="x"></a> anchors: the heading that follows
+        // already carries the same id, and duplicate ids are invalid.
+        html = html.replace(/<p><a id="([^"]+)"><\/a><\/p>\s*/g, '');
+        // Absolute upstream links to another cookbook in this repo become
+        // in-site pages when a translation exists.
+        html = html.replace(/href="https:\/\/github\.com\/anthropics\/(?:anthropic-cookbook|claude-cookbooks)\/blob\/main\/([^"]+)"/g, (m, p) => {
+          const [pathPart, frag = ''] = p.split('#');
+          let decoded = pathPart;
+          try { decoded = decodeURIComponent(pathPart); } catch { /* keep raw */ }
+          const targetStem = stemFor(decoded.replace(/\/+$/, ''));
+          if (INDEX[targetStem]) return `href="../../docs/${INDEX[targetStem].slug}/${frag ? `#${frag}` : ''}"`;
+          return m;
         });
-        html = html.replace(/src="([^"#][^"]*)"/g, (m, url) => {
-          if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return m;
+        // Relative links resolve against this article's upstream path:
+        // translated .ipynb targets become in-site pages, everything else
+        // becomes an upstream URL with correct ../ normalization.
+        html = html.replace(/href="([^"]+)"/g, (m, url) => {
+          if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:') || url.startsWith('#')) return m;
+          return `href="${upstreamHref(recipe?.path, url)}"`;
+        });
+        html = html.replace(/src="([^"]*)"/g, (m, url) => {
+          if (!url || url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return m;
           const clean = url.replace(/^\.\//, '');
-          return `src="${UPSTREAM}/raw/main/${clean.split('/').map(encodeURIComponent).join('/')}"`;
+          const resolved = resolveUpstream(recipe?.path, clean);
+          return `src="${UPSTREAM}/raw/main/${resolved.split('/').map(encodeURIComponent).join('/')}"`;
         });
 
         const idx = order.indexOf(stem);
@@ -284,7 +389,7 @@ ${html}
         const outDir = resolve(dist, 'docs', meta.slug);
         mkdirSync(outDir, { recursive: true });
         writeFileSync(resolve(outDir, 'index.html'), page, 'utf8');
-        pages.push(`  <url><loc>https://bbylw.github.io/claude-cookbooks-cn/docs/${meta.slug}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+        pages.push(`  <url><loc>${SITE_BASE}/docs/${meta.slug}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
       }
 
       // Extend sitemap with article pages.

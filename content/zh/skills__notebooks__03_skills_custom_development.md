@@ -11,7 +11,7 @@
 5. [示例 3：财务建模套件](#financial-modeling)
 6. [技能管理与版本控制](#management)
 7. [最佳实践与生产环境提示](#best-practices)
-8. [故障排除](#troubleshooting)
+8. [故障排除](#next-steps)
 
 ## 1. 简介与设置 {#introduction}
 
@@ -1036,7 +1036,7 @@ custom_skills/
 - **验证**：在脚本中清理输入
 - **审计跟踪**：记录技能使用情况以满足合规要求
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 🎉 **恭喜！**你已学会如何为 Claude 创建、部署和管理自定义技能。
 

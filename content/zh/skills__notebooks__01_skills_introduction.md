@@ -357,7 +357,7 @@ print(f"\n\n✓ Found {len(skills_response.data)} Anthropic-managed skills")
 - 在生产环境中固定特定版本，以确保稳定性
 - 自定义 skills 使用纪元时间戳作为版本
 
-### 示例：月度预算电子表格
+### 示例：月度预算电子表格 {#excel-quickstart}
 
 我们将从两个示例开始——一个简短的一句话提示和一个详细请求。
 
@@ -566,7 +566,7 @@ else:
 
 **⏱️ 注意**：生成简单 PDF 文档通常需要 **1-2 分钟**。单元格运行时会显示 `[*]`——请耐心等待！
 
-### 示例：PDF 文档
+### 示例：PDF 文档 {#pdf-quickstart}
 
 #### 简单示例（1 行）
 ```python

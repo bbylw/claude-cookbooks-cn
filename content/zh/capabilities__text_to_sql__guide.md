@@ -1,6 +1,6 @@
 # 使用 Claude 将文本转换为 SQL
 
-## 简介
+## 简介 {#introduction}
 
 文本转 SQL 是一项自然语言处理任务，可将人类可读的文本查询转换为结构化的 SQL 查询。这样，用户就能通过自然语言与数据库交互。
 
@@ -42,7 +42,7 @@ Claude 能够理解上下文、解析复杂查询并生成准确的 SQL 语句�
 8. [评估](#evaluations)
 9. [进一步探索与后续步骤](#further-exploration--next-steps)
 
-## 设置
+## 设置 {#setup}
 
 我们先设置运行环境，并创建一个包含两个表（`employees` 和 `departments`）的 SQLite 测试数据库。本指南将始终使用这个数据库。
 
@@ -206,7 +206,7 @@ with sqlite3.connect(DATABASE_PATH) as conn:
 ```
 
 
-## 创建基础文本转 SQL 提示词
+## 创建基础文本转 SQL 提示词 {#creating-a-basic-text-to-sql-prompt}
 
 现在数据库已经准备就绪，我们来创建一个用于文本转 SQL 转换的基础提示词。一个好的提示词应包含：
 
@@ -309,7 +309,7 @@ display(result)
 ```
 
 
-## 通过示例改进提示词
+## 通过示例改进提示词 {#improving-the-prompt-with-examples}
 
 基础提示词虽然有效，但加入示例可以进一步提升效果。这种称为少样本学习的技术，通过提供具体的输入—输出示例，帮助模型更好地理解任务。
 
@@ -383,7 +383,7 @@ display(result)
 
 下一节将介绍如何处理更复杂的查询，以及如何使用思维链提示改进模型的推理过程。
 
-## 使用思维链提示
+## 使用思维链提示 {#using-chain-of-thought-prompting}
 
 思维链提示鼓励模型将复杂问题拆解成多个步骤。对于文本转 SQL 任务，这有助于处理需要执行多项操作或仔细考虑数据库架构的复杂查询。
 
@@ -470,7 +470,7 @@ display(query_result)
 ```
 
 
-## 为复杂数据库架构实现 RAG
+## 为复杂数据库架构实现 RAG {#implementing-rag-for-complex-database-schemas}
 
 随着数据库规模扩大、复杂度提高，每次提示都提供完整架构会变得不切实际。检索增强生成（RAG）可以根据用户查询动态检索最相关的架构信息，从而帮助应对这种复杂性。
 
@@ -605,7 +605,7 @@ display(query_result)
 ```
 
 
-## 实现查询自我改进
+## 实现查询自我改进 {#implementing-query-self-improvement}
 
 这里，我们将使用 Claude 构建一个自我改进循环。Claude 可以执行自己生成的 SQL、分析执行结果或错误，并在必要时改进查询。
 
@@ -675,7 +675,7 @@ else:
 
 这个自我改进循环能让我们的文本转 SQL 系统在实际应用中可靠得多。
 
-## 评估
+## 评估 {#evaluations}
 
 评估文本转 SQL 系统并不总是那么直接。SQL 查询可能编写正确，却无法给出正确答案；也可能能够运行，但并非获取结果的最佳方式。有些查询简单易生成，有些则非常复杂。
 
@@ -774,7 +774,7 @@ plt.show()
 ![image-5.png](attachment:image-5.png)
 ![image.png](attachment:image.png)
 
-## 进一步探索与后续步骤
+## 进一步探索与后续步骤 {#further-exploration--next-steps}
 
 本指南介绍了使用 Claude 构建文本转 SQL 系统的基础知识。以下方向可以帮助你进一步改进解决方案：
 

@@ -766,7 +766,7 @@ Claude 将会：
 2. 将该模式存储在 `/memories/concurrency_patterns/thread_safety.md`
 3. 在第 2 次会话中将此并发模式应用到异步代码
 
-### 演示概览
+### 演示概览 {#demo}
 
 我们构建了一个完整的 Code Review Assistant。其实现位于 `memory_demo/code_review_demo.py`。
 
@@ -820,7 +820,7 @@ python memory_demo/code_review_demo.py
 - ✅ **配置上下文编辑**，设置令牌触发条件和保留策略（第 3 次会话展示了自动清理）
 - ✅ **应用安全最佳实践**，包括路径验证和防止记忆投毒
 
-### 应用这些模式
+### 应用这些模式 {#real-world}
 
 **用于你的项目：**
 1. 从一个用于存储模式的记忆文件开始（例如 `/memories/patterns.md`）

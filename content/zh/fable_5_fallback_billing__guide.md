@@ -49,7 +49,7 @@ if not os.environ.get("ANTHROPIC_API_KEY"):
 ```
 
 
-## 1. 分类器拦截的表现形式
+## 1. 分类器拦截的表现形式 {#1-分类器拦截的表现形式}
 
 当请求似乎违反我们的防护措施时，API 返回的结果称为*分类器拦截*。API 会返回 `200`，并带有 `stop_reason: "refusal"` 和一个用于说明类别的 `stop_details` 对象：
 
@@ -80,7 +80,7 @@ if not os.environ.get("ANTHROPIC_API_KEY"):
 
 > **注意：** 如果你**不使用**服务器端回退功能，`stop_details` 还会包含 `fallback_credit_token`，你可以用它将回退模型请求按缓存读取计费——见[计费变化](#4-计费变化)。
 
-## 2. 服务器端回退（推荐）
+## 2. 服务器端回退（推荐） {#2-服务器端回退推荐}
 
 Messages API 可以代你执行回退。传入 `fallbacks`，值为 `[{"model": "claude-opus-4-8"}]`，并设置 `server-side-fallback-2026-06-01` beta 标头。如果 Fable 的分类器拦截了这轮请求，API 会自动使用 Opus 4.8 重试，并添加标记，方便你了解发生了什么。
 
@@ -254,7 +254,7 @@ if served_by_fallback(final):
 
 **计费。** `usage.input_tokens` 在每轮请求中只计一次。`usage.output_tokens` 反映答案的用量。如需精确区分各模型的用量，请使用 `usage.iterations`。
 
-## 3. 流式传输
+## 3. 流式传输 {#3-流式传输}
 
 在流式传输中，回退会自动运行。如果分类器在你收到任何输出**之前**拦截请求，流会直接以回退模型的响应开始。这次重试对你不可见，也不会发出回退 SSE 事件。
 
@@ -281,7 +281,7 @@ def stream_turn(messages, max_tokens=1024):
 ```
 
 
-## 4. 计费变化
+## 4. 计费变化 {#4-计费变化}
 
 本节介绍被拦截的请求和回退如何计费。使用回退和 Anthropic SDK 辅助工具时，这些行为会自动生效。**只有在采用缓存读取计费变化，且不使用服务器端回退时，才需要采取操作。**
 
@@ -334,7 +334,7 @@ def redeem_credit_after_block(blocked_response, messages, system=None, tools=Non
 ```
 
 
-## 5. 使用 SDK 进行客户端回退
+## 5. 使用 SDK 进行客户端回退 {#5-使用-sdk-进行客户端回退}
 
 服务器端回退适用于原生 Claude API 和 AWS 上的 Claude Platform，但目前不适用于 Amazon Bedrock、Vertex AI、Microsoft Foundry 或 Message Batches API。对于这些平台，或任何希望在客户端实现回退逻辑的情况，Anthropic SDK（Python、TypeScript、Go、Java、C#）均提供**拒绝回退中间件**。
 
@@ -384,7 +384,7 @@ print(f"\nserved by: {final.model}")
 ```
 
 
-## 6. 常见反模式
+## 6. 常见反模式 {#6-常见反模式}
 
 **每个请求都要设置回退，而不是每个账户只设置一次。** 没有账户级或会话级开关可以启用 Opus 4.8 回退。每次 API 调用都必须包含回退配置。未启用回退的调用会返回拒绝，而不会静默地在回退模型上重试。
 

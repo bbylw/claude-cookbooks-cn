@@ -62,6 +62,7 @@ jobs:
           test -d dist/docs
           find dist/docs -name index.html | grep -q .
           grep -q 'article-body' dist/docs/*/index.html
+          test "$(find dist/docs -name index.html | wc -l)" -ge 100
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

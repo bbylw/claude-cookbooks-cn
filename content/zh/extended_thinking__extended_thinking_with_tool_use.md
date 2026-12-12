@@ -10,7 +10,7 @@
 
 在 Claude Sonnet 5.5 上，思考是自适应的（`thinking={"type": "adaptive"}`），而 `output_config={"effort": ...}` 用于控制思考力度。模型可能会在首次请求工具之前进行思考，也可能在读取工具结果后、两次工具调用之间再次思考（交错思考）。此功能不需要 beta 标头。思考块带有签名，并与当前对话绑定，因此后续每次请求都必须原样传回之前的助手内容，包括 `thinking` 和 `redacted_thinking` 块。有关扩展思考的更多信息，请参阅我们的[文档](https://platform.claude.com/docs/en/build-with-claude/thinking)。
 
-## 设置
+## 设置 {#setup}
 
 首先，安装必要的软件包并设置环境。
 
@@ -74,7 +74,7 @@ def count_tokens(messages, tools=None):
 ```
 
 
-## 使用思考进行单次工具调用
+## 使用思考进行单次工具调用 {#basic-example}
 
 此示例演示如何将思考与单次工具调用结合使用，并使用一个模拟天气工具。
 
@@ -198,7 +198,7 @@ tool_use_with_thinking()
 ```
 
 
-## 使用思考进行多次工具调用
+## 使用思考进行多次工具调用 {#multiple-tool-calls-with-thinking}
 
 此示例演示如何处理多次工具调用，例如调用模拟新闻和天气服务，同时观察思考过程。
 
@@ -405,7 +405,7 @@ multiple_tool_calls_with_thinking()
 ```
 
 
-## 保留思考块
+## 保留思考块 {#preserving-thinking-blocks}
 
 使用扩展思考和工具时，请确保：
 

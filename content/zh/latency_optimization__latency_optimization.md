@@ -436,12 +436,12 @@ display(to_beat(BASELINE, BASE, MEASURES))
 因此，从现在起，我们进行的每项延迟优化都必须将准确率保持在 95% 或以上，同时超越电话线路的 p90 TTFT 和聊天代理的 p50 TTLT。延迟存在波动（仅基线的 p90 TTLT 在不同轮次之间就相差了 1.6 秒），因此只有当自助法检验得出 *p* < 0.05 时，我们才会认为变化具有显著性。目标既已明确，让我们开始逐步优化。
 
 <a id="input-token-management"></a>
-## 输入 token 管理
+## 输入 token 管理 {#input-token-management}
 
 延迟公式取决于模型需要处理多少 token，因此一个简单的优化杠杆就是减少发送的 token 数量。如果所有输入 token 都必不可少，下一个最佳选择是通过[提示缓存](#prompt-caching)或[消息线程](#message-threads)将它们存储在服务器端，这样每次调用时就不必重新处理或重新发送。
 
 <a id="sending-fewer-tokens"></a>
-### 减少发送的 token
+### 减少发送的 token {#sending-fewer-tokens}
 
 为了了解更长的提示会增加多少耗时，下方单元格会让每个模型针对约 17,000 个 token（即任务提示的大小）、100,000 个 token 和 200,000 个 token 的提示各生成一个 token 的回复。每个提示都是新的，且没有任何内容被缓存。我们会对每个提示运行三次，并绘制最快的一次结果，以排除服务繁忙时段的影响。
 
@@ -486,7 +486,7 @@ curve_chart(CURVE)
 这些方法都可能在后续增加额外调用或更多 token，因此应由评测来决定输入内容应如何组织。
 
 <a id="prompt-caching"></a>
-### 提示缓存
+### 提示缓存 {#prompt-caching}
 
 我们的代理每次调用都会重新发送相同的工具、系统提示和对话历史，模型必须在开始生成 token 之前重新处理所有这些内容。[提示缓存](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)会存储模型已经看过的内容，使后续调用不必重新处理，因此是降低 TTFT 的有效杠杆。前缀是提示开头在不同调用之间重复出现的部分，包括工具、系统提示和先前消息；它在缓存断点处结束，断点标记了提示中需要缓存的范围。最简单的入门方式是使用[自动缓存](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#automatic-caching)：在请求中添加一个顶层的 `cache_control`，系统就会自动为你设置断点。
 
@@ -575,7 +575,7 @@ print(f"\n→ {saved:.1f}s faster with {after['cache read, tokens']:,} tokens re
 对话也是如此。编辑较早的一轮会从该处重新开始缓存；而在支持[保留思考](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)的近期模型上，这还可能导致请求被拒绝。更改工具、思考设置、effort 或模型，也会使部分或全部缓存失效（参见[哪些部分会失效](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache)）。因此，只在 `messages` 末尾追加内容；如果需要，可使用[对话中的系统消息](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages)，并保持模型及其设置不变。如果缓存读取次数降为零，而你又看不出原因，[缓存诊断](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics)会显示发生了哪些变化。
 
 <a id="pre-warming"></a>
-#### 预热
+#### 预热 {#pre-warming}
 
 缓存条目默认存活五分钟，每次读取时都会刷新，因此，停机超过五分钟后发出的第一个请求，需要为冷前缀付出代价。[预热](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)可以将这部分开销从用户的请求路径中移开。在启动时，或在缓存有效期内按定时器触发时，发送共享前缀，在其最后一个块上设置明确的断点，并设置 `max_tokens: 0`，使模型不生成任何内容。所用模型、思考配置和 effort 应与后续流量保持一致。
 
@@ -608,7 +608,7 @@ print(f"\n→ {saved:.1f}s faster with {more:,} more tokens read from cache")
 对于这个包含 146,000 个 token 的提示词，预热将首个回答的等待时间从 1.0 秒降到了 0.8 秒。提示词越长，节省越明显，因为冷读需要处理的 token 越多，耗时也越长，正如我们在[§减少发送的 token](#sending-fewer-tokens)中测量的那样。如果前缀很长，且流量呈突发式、间歇期长于缓存存活时间，我们会采用预热。对于这种间歇期，[一小时缓存](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration)可以替代定时器；而如果稳定的流量本来就能让缓存保持热状态，预热只会额外增加一笔计费请求。
 
 <a id="message-threads"></a>
-### 消息线程
+### 消息线程 {#message-threads}
 
 提示词缓存可以避免模型重新处理前缀，但每次调用仍会将完整对话上传，以便 API 再次验证并分词。[消息线程](https://platform.claude.com/docs/en/build-with-claude/message-threads)会将对话保留在服务器上，因此无需重新发送。首次调用照常发送全部内容并创建线程。之后每次调用只发送新消息和上一条响应的 ID，不再发送系统提示词、工具及先前轮次。实现方式如下：
 
@@ -715,12 +715,12 @@ show(
 对于 16 页内容，线程将每个请求从 22 MB 缩减至 0.3 KB，使 TTFT 减半；页面越多，节省也越大。请注意，线程节省的是上传时间，而不是 token。Claude 每次调用仍会读取完整对话，因此无论是否使用线程，成本都相同。对于任何较长或内容繁重的多轮对话，我们都会使用线程；但桌面代理通常只需几次纯文本调用，因此线程能够节省的负载很少。
 
 <a id="agent-loop-efficiency"></a>
-## 代理循环效率
+## 代理循环效率 {#agent-loop-efficiency}
 
 延迟还取决于代理调用模型的次数。这就是我们公式中的“调用次数 × TTFT”项：一个代理如果需要调用五次才能回答，就要支付五次 TTFT，此外还要加上各次调用之间等待工具的时间。本节介绍的手段旨在减少调用次数，并将必须保留的调用并行化。
 
 <a id="background-compaction"></a>
-### 后台压缩
+### 后台压缩 {#background-compaction}
 
 在较长的多轮任务中，对话最终可能会超出模型的上下文窗口。要继续进行，就必须将较早轮次的内容浓缩成摘要，并用摘要取代原内容。API 的[压缩](https://platform.claude.com/docs/en/build-with-claude/compaction)功能会为你生成摘要。生成摘要需要时间，而不同的触发方式会决定用户是否需要等待。[达到 token 阈值时](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold)，触发阈值的请求会先生成摘要，因此这一轮需要额外等待。[按需压缩](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand)则由单独的请求返回摘要；如果将该请求[放到后台](https://platform.claude.com/docs/en/build-with-claude/compaction-background)执行，就完全不需要让任何一轮等待。
 
@@ -844,7 +844,7 @@ print(f"\n→ longest wait: {before:.1f}s compacting at a threshold, {after:.1f}
 达到阈值时进行压缩，导致有一轮需要等待 21.4 秒来生成摘要。后台压缩时，最长等待时间为 4.9 秒，与不压缩时的 5.4 秒相当。代价是提示词更大：峰值约为 70,000 个 token，而阈值压缩时为 56,000 个，因为摘要生成期间发送的轮次仍携带完整历史记录。如果你的对话长到需要压缩，且每一轮都有人在等待，我们会在后台进行压缩，并尽早请求生成摘要，以确保这些轮次仍能装入上下文窗口。
 
 <a id="subagents"></a>
-### 子代理
+### 子代理 {#subagents}
 
 当一个任务可以拆分成互不依赖的部分时，可以将每部分交给一个子代理。在 Messages API 中，子代理就是一个拥有自己 `messages` 数组的独立请求。它会看到你提供的上下文，并将答案返回给主代理。同时发送这些请求时，各部分会并行运行，整个任务需要等待最慢的那一个。如果你使用 [Agent SDK](https://code.claude.com/docs/en/agent-sdk/subagents) 或 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration)，两者都支持各自的子代理功能。
 
@@ -930,7 +930,7 @@ print(f"\n→ with subagents the task waits ×{after / before:.2f} as long")
 如果你的子代理一开始使用相同的长上下文（例如同一份共享文档），同时启动它们会导致每个子代理都以未缓存的方式读取文档，因为缓存条目要等到第一个响应开始后才会就绪。要解决这个问题，可以先对共享上下文进行[预热](#pre-warming)，或者先发送一个子代理请求，并在它的回复开始流式传输后再发送其他子代理请求。
 
 <a id="prefetch-and-bigger-pages"></a>
-### 预取与更大的分页
+### 预取与更大的分页 {#prefetch-and-bigger-pages}
 
 有时，你的代码能够预知模型最先会调用哪个工具。此时，代码可以在代理循环之外自行调用该工具，并将结果放入第一轮用户消息中。桌面代理的每项任务都会先对请求中提到的理赔申请调用 `get_claim`；报价还需要对该申请的估价第 1 页调用 `get_estimate`。**预取**会提前执行这些查询，从而为模型省去一次往返。**更大的分页**会将每次查询返回的估价行数或分类账行数翻倍，因此需要逐页获取结果的任务就能减少查询次数。两者都与[§减少发送的 token](#sending-fewer-tokens)采取相反的权衡：增加输入 token，以减少调用次数和 TTFT 次数。
 
@@ -953,7 +953,7 @@ SWEEP.results_table([BASE.with_loop(name) for name in LEVERS])
 预取平均每个任务可节省约一次调用，并将 p50 延迟降低 13%。更大的页面节省的调用次数较少，p50 延迟降低 10%。这两种方法都没有显著影响 p90 延迟或准确率。鉴于它们都能降低 p50 延迟，我们建议预取任务总是首先查询的内容，例如获取退款请求所指的订单；对于需要翻阅长结果的任务，则返回更大的页面。
 
 <a id="programmatic-tool-calling"></a>
-### 程序化工具调用
+### 程序化工具调用 {#programmatic-tool-calling}
 
 在常规的工具调用循环中，每轮工具调用结束后，模型都会再次采样。模型请求调用，你的代码执行调用，然后结果返回对话，模型才能请求下一次调用。一个依次翻阅 20 条结果的任务，需要进行 20 次这样的往返，每次都有各自的 TTFT。模型还会完整读取每条结果，即使它只需要知道结果总数。
 
@@ -1057,12 +1057,12 @@ print(f"\n→ {saved:.1f}s faster from a script, with {fewer:,} fewer output tok
 如果任务最终需要求和、筛选或计数，程序化工具调用最有帮助，因为代码比模型更擅长完成这些工作。我们的桌面助理任务只需要少量调用，且结果较小，因此最终测试中没有采用程序化工具调用。
 
 <a id="output-token-management"></a>
-## 输出 token 管理
+## 输出 token 管理 {#output-token-management}
 
 确定输入 token 和轮次后，延迟公式中的其他变量都与输出有关。模型一次生成一个输出 token，因此每少生成一个 token，TTLT 就会缩短，包括思考时间。如果你的应用只需要一个判断和一句理由，用户就不应该为了周围那些解释段落而等待。
 
 <a id="prompting-for-shorter-answers"></a>
-### 提示模型给出更短的回答
+### 提示模型给出更短的回答 {#prompting-for-shorter-answers}
 
 这或许听起来很简单，但你可以直接要求 Claude 少生成一些 token。明确说明你希望的输出形式，最好附上示例，可以避免模型在给出答案前长篇铺陈。下面的单元格让模型对同一项索赔作出两次判断。第一次，模型可以随意回答；第二次，它必须严格用两行回复：一行给出判断，另一行用一句话说明理由。
 
@@ -1086,7 +1086,7 @@ print(f"\n→ asking for two lines: {saved:.1f}s sooner, with {fewer:,.0f} fewer
 要求模型用两行回答后，作出判断的时间从 46.4 秒降至 4.9 秒。模型的思考时间也缩短了：生成的 token 约为 300 个，而不是 2,100 个。因此，回答越短，推理也越短。如果你的任务需要深入推理，但只需要简短输出，可以使用[结构化输出](#structured-outputs)来规定答案格式，并通过[effort](#effort)设置模型的思考量。只要模型生成的内容比读者实际阅读的内容多，我们就建议明确要求输出格式。
 
 <a id="no-commentary"></a>
-#### 不要添加评论
+#### 不要添加评论 {#no-commentary}
 
 我们还可以提示智能体不要在工具调用之间叙述过程。下表比较了基线版本与在系统提示中添加以下指令的版本：
 
@@ -1099,17 +1099,17 @@ SWEEP.results_table([BASE.with_loop("no commentary")])
 对于我们的使用场景，禁止评论的指令对 p50 和 p90 都没有显著影响。它几乎无从削减，因为无论是否加上这条指令，Opus 5.5 在给出答案的过程中写出的内容量都相同。准确率显著提高了 1.2 个百分点，这可能是因为该指令的最后一句要求填入记录器的参数，而不是因为减少了评论。当没有人会阅读代理在工具调用之间写的文字时，这种配置仍值得测试；但要在你计划使用的每个模型上检查准确率，因为在长周期任务中，评论有助于让模型保持正轨。
 
 <a id="structured-outputs"></a>
-### 结构化输出
+### 结构化输出 {#structured-outputs}
 
 [结构化输出](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)通过将响应限制为在 `output_config.format` 中发送的 JSON schema，强制规定输出形式，而不是仅仅要求模型按某种形式作答。回复随后就只有 JSON，因此无需生成开场白，也不必为无法解析的输出重试。首次使用新 schema 发出请求时会花更长时间，因为 API 必须将 schema 转换为限制模型可写内容的规则。这些规则在最后一次使用后的 24 小时内会保留在缓存中。我们的桌面代理已经通过自定义工具作答，该工具对模型输出的限制与结构化输出类似，因此使用 schema 并不会为它节省任何开销。如果自由文本答案会带有开场白，或需要解析，就改为发送 schema，并保持 schema 稳定，因为一旦 schema 有所更改或很少使用，就得再次等待首次请求的耗时。
 
 <a id="model-effort-and-thinking"></a>
-## 模型、努力程度与思考
+## 模型、努力程度与思考 {#model-effort-and-thinking}
 
 一次调用会写出多少 token，也取决于模型思考的程度；token 到达的速度则取决于模型及其速度。这里的调节项会改变模型推理的程度，或负责推理的模型。这决定了应用的智能上限，也就是它还能处理的最难问题。降低努力程度或改用更小的模型，可能在评测中的每项任务上都表现良好，却仍无法处理之后出现的更难请求。因此，我们会先考虑那些不改变模型本身的调节项。快速模式是个例外，它使用的仍是同一个 Opus 5.5，只是速度更快。
 
 <a id="fast-mode"></a>
-### 快速模式
+### 快速模式 {#fast-mode}
 
 [快速模式](https://platform.claude.com/docs/en/build-with-claude/fast-mode)以更快的推理配置运行 Opus 5.5，OTPS 最高可提升至 2.5 倍，但标价是两倍。下表对比了快速模式与标准 Opus 5.5 在不同努力程度下的表现。
 
@@ -1123,7 +1123,7 @@ for effort in reversed(EFFORTS):
 在所有努力程度下，快速模式都将 p50 和 p90 缩短了 53% 到 59%。准确率没有显著变化，但每项任务的成本大约翻了一倍（`medium` 下为 <span>&#36;</span>0.0766，而标准模式为 <span>&#36;</span>0.0377）。如果节省的时间值得付出标准价格的两倍，而且任务需要 Opus 5.5 级别的智能，那么快速模式就很合适。如果你的任务由许多简短调用组成，快速模式可能不值得，因为它的优势主要体现在 OTPS，而不是 TTFT。
 
 <a id="effort"></a>
-### 努力程度
+### 努力程度 {#effort}
 
 **[努力程度](https://platform.claude.com/docs/en/build-with-claude/effort)**决定模型回答得有多充分。从 token 的角度看，这意味着模型在思考、文本和工具调用上会花费多少 token。启用自适应思考时，模型会自行决定思考多少，而努力程度会引导这一过程。降低努力程度会以牺牲部分能力为代价，减少 token 和调用次数，从而缩短一次调用的 TTLT，同时让 OTPS 大致保持不变。请注意，[可用的努力程度](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels)和默认值因模型及代际而异；对于下表中的 Opus 5.5，默认值是 `medium`。
 
@@ -1136,7 +1136,7 @@ table([SWEEP.result_row(Config(effort=effort), BASE, "medium") for effort in rev
 在 `low` 下，Opus 5.5 的 p50 显著下降了 13%，而 p90 和准确率没有显著变化。在 `high` 下，p50 上升了 7%，p90 上升了 12%，两者都具有显著性，而准确率没有显著变化。这些结果表明，相对于我们评测任务的复杂度，Opus 5.5 在 `medium` 努力程度下可能用力过猛；降低努力程度或许能让我们重新降低延迟。一般来说，从模型默认值开始，逐步降低，直到评测显示准确率开始下滑；只有在收益值得额外等待时，才提高努力程度。我们会在[§综合应用](#putting-it-all-together)中通过实测来进行。
 
 <a id="per-turn-effort"></a>
-#### 按轮次调整努力程度
+#### 按轮次调整努力程度 {#per-turn-effort}
 
 你也可以在对话过程中调整努力程度，例如遇到难题时从 `low` 调到 `high`。对于 5.5 系列模型，请使用[按消息设置的形式](https://platform.claude.com/docs/en/build-with-claude/effort#change-effort-mid-conversation-beta)，它会通过附加一条内容为空、但包含新努力程度的系统消息来保留提示缓存。相反，修改顶层的 `output_config.effort` 会使缓存消息失效，因此务必使用以下语法：
 
@@ -1190,7 +1190,7 @@ print(f"\n→ {before - after:.1f}s sooner with low effort on the routine claims
 将三个常规主张的努力程度设为 `low`，节省了 3.3 秒；在准确率保持 100% 的同时，对话总共提前 4.3 秒结束。因此，常规轮次使用 `low`，只在需要的轮次通过消息提高努力程度。在生产环境中，需要有某种方式来决定哪些轮次需要提高努力程度，例如依据任务类型或使用分类器。实际节省多少取决于你的轮次构成，因此请在自己的对话中测量。
 
 <a id="model"></a>
-### 模型
+### 模型 {#model}
 
 像 Sonnet 或 Haiku 这样的小模型通常能更快地写出输出 token，因此对于大部分时间都花在生成输出上的任务，它们能缩短耗时。我们的桌面代理就是如此：与每次调用的固定开销相比，输出 token 对任务耗时的影响更大。下一个单元格通过比较每次调用的耗时与输出 token 数量，测量各模型的生成速度。每增加一个 token 会让调用时间增加多少，可以得出 OTPS；剩下的部分就是每次调用都要花费的固定时间，大致相当于 TTFT 加上网络耗时。
 
@@ -1237,7 +1237,7 @@ SWEEP.results_table(SMALLER, rounds=True)
 这里的经验是，要在自己的评测中比较不同设置，而不是只看模型大小和标价；我们会在[§综合应用](#putting-it-all-together)中这样做。若要提速，我们建议只将推理需求较低的任务转交给小模型。
 
 <a id="thinking-off"></a>
-### 关闭思考
+### 关闭思考 {#thinking-off}
 
 思考是模型在回答和工具调用之前及其间写出的推理内容。它是模型能力的重要组成部分，因此只有在速度比准确率更重要时才适合关闭。Haiku 5.5 是这三个模型中唯一接受 `thinking: {"type": "disabled"}` 的模型；Sonnet 5.5 的最低思考设置则是 [`thinking: {"type": "between_tools"}`](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking)，它会关闭前置思考。两种设置都只能在 `high` 或更低的努力程度下使用。
 
@@ -1299,7 +1299,7 @@ print(
 
 
 使用自适应思考时，Sonnet 5.5 在开始撰写前思考了约 1,900 个 token，用户在此期间等了 15.8 秒。`between_tools` 则在半秒内就显示了文字，并提前 10.7 秒输出最后一个 token。然而，速度再次以准确率为代价：五项判断中只有三项正确。因此，对于用户需要等待、且推理要求较高的任务，你可以使用 Sonnet 5.5 的 `between_tools` 来降低 TTFT 和 TTLT，但务必在自己的评测中检查准确率。
-## 限制最长任务
+## 限制最长任务 {#limiting-the-longest-task}
 
 到目前为止，这些手段缩短了 p50 和 p90 延迟，但没有任何一种能限制 p99。我们的应用需要能够缓解最极端等待时间的手段，这些等待时间通常由错误的执行轨迹造成，例如调用卡住、回复一直说个不停，或循环不停地查找信息。限制分为两种：**停止机制**由模型外部执行，可以通过你的代码或 API 实现；而**信号**是模型可见并据此调整节奏的计数值。你可以通过以下机制统计 token、调用次数或秒数，以判断任务是否耗时过长：
 
@@ -1375,12 +1375,12 @@ show(rows)
 在这轮测试中，60 秒超时不会终止 15,172 次任务运行中的任何一次；没有任务用完 16 次调用中的 8 次以上，只有 1 次调用达到 `MAX_TOKENS`。这些停止条件几乎没有成本，却能限制用户最长需要等待的时间，因此 [§Putting it all together](#putting-it-all-together) 中的 `run_task()` 保留了这三项设置，以及最后一次调用提示。我们没有设置任务预算或计时，因为我们的任务很短、调用次数也很少，模型几乎没有时间可以自行调配。
 
 <a id="user-experience-design"></a>
-## 用户体验设计
+## 用户体验设计 {#user-experience-design}
 
 无论模型或 harness 多么出色，总会有一定的等待时间。在面向用户的应用中，等待时间给人的<i>感受</i>和实际时长同样重要。本节介绍的手段可以让内容更早显示在屏幕上，即使总耗时不变，也能缩短用户感知到的等待时间。
 
 <a id="streaming"></a>
-### 流式传输
+### 流式传输 {#streaming}
 
 [流式传输](https://platform.claude.com/docs/en/build-with-claude/streaming)会在回复生成时逐步发送内容，让用户从第一个 token 开始阅读，而不必等到整段回复生成完毕。API 会以一系列事件的形式传送回复，每个事件都包含下一段文本或工具输入；应用会在每段内容到达时立即显示。启用流式传输只需改动一处：让每个请求都使用流式传输，而不是调用 `create()`。Python SDK 的用法如下：
 
@@ -1394,7 +1394,7 @@ with client.messages.stream(**request) as stream:
 流式传输也能缩短 agent 循环的耗时。回复中的工具调用会依次到达，并且每个工具调用都会在整段回复结束前完成流式传输，因此循环可以在收到工具调用后立即启动相应工具，而不必等待整段回复。 [细粒度工具流式传输](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming)更进一步，会在工具输入生成时逐步传输；不过，在输入完整之前，它可能还不是有效的 JSON。如果用户会观察回复逐步生成的过程，应用就应该使用流式传输；如果回复中包含多个工具调用，也应该尽早启动工具。
 
 <a id="ui-during-thinking-state"></a>
-### 思考期间的 UI
+### 思考期间的 UI {#ui-during-thinking-state}
 
 只有在输出 token 开始生成后，流式传输才会发挥作用。启用思考功能时，模型会先思考，再撰写答案；默认情况下，API 不会将思考内容发送给客户端。[`display`](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display) 字段的默认值是 `"omitted"`，我们的基准设置也采用了这一值。在这种设置下，模型完成思考之前，屏幕上不会显示任何内容。但如果将 `display` 设为 `"summarized"`，API 就会在模型思考时流式传输一份可读的思考摘要，让用户看到模型正在处理任务，而不是面对空白屏幕。
 
@@ -1434,7 +1434,7 @@ print(
 显示摘要让文字提前 22.1 秒出现在屏幕上。展示思考内容不应改变模型回答所需的时间；答案时间和完成时间的细微差异也在不同运行之间的波动范围内。对于有人在屏幕上持续关注其运行过程的 agent，我们建议在它思考时显示一些内容，无论是思考摘要、`"updates"` 显示模式，还是标明当前工具的状态行。
 
 <a id="putting-it-all-together"></a>
-## 综合运用
+## 综合运用 {#putting-it-all-together}
 
 介绍完各种手段后，我们来决定哪些手段最能降低 Acme 电话服务（p90 TTFT）和聊天 agent（p50 TTLT）的延迟。测试所有组合会超出合理预算，因此我们先缩小范围。根据前文的结果，我们会将这些手段分为三类：对成本或准确率没有负面影响的、不适用于我们使用场景的，以及需要进一步测试的。然后，我们会从剩余选项中选出候选手段，测试所有组合，让每个产品选择能够达到其质量标准的最快设置。
 
@@ -1644,7 +1644,7 @@ report("Phone line")
 | 让等待感觉更短 | [流式传输](#streaming)答复，并在模型[工作期间](#ui-during-thinking-state)展示思考摘要、进度更新或正在运行的工具；在后台进行[压缩](#background-compaction)，避免长对话因生成摘要而停滞 |
 
 <a id="limitations"></a>
-### 局限性
+### 局限性 {#limitations}
 
 将我们的结果应用到自己的代理之前，请注意以下几点：
 

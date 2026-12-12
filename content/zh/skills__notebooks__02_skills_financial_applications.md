@@ -16,7 +16,7 @@
 2. [用例 1：创建财务仪表板](#financial-dashboard)
    - [Excel 财务模型](#excel-model)
    - [高管 PowerPoint 演示文稿](#executive-ppt)
-   - [PDF 财务报告](#pdf-report)
+   - [PDF 财务报告](#reporting-pipeline)
 3. [用例 2：投资组合分析工作流](#portfolio-analysis)
    - [Excel 投资组合分析](#portfolio-excel)
    - [投资委员会演示文稿](#investment-deck)
@@ -408,7 +408,7 @@ if len(ppt_results) > 0 and ppt_results[0]["success"]:
 
 我们将先创建包含投资组合分析的 Excel 工作簿，然后生成一份总结分析结果的投资委员会演示文稿。
 
-### 首先，创建一份全面的投资组合分析 Excel 工作簿
+### 首先，创建一份全面的投资组合分析 Excel 工作簿 {#portfolio-excel}
 
 在制作投资委员会演示文稿之前，我们需要详细分析投资组合数据。这份 Excel 工作簿将作为投资建议的基础。
 

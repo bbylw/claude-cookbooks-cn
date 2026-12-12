@@ -345,13 +345,13 @@
   "slug": "patterns-agents-async-multi-agent-orchestration"
  },
  "patterns__agents__basic_workflows": {
-  "title": "",
-  "desc": "",
+  "title": "基本的多 LLM 工作流",
+  "desc": "本笔记本演示三种简单的多 LLM 工作流。它们以成本或延迟为代价，换取任务表现可能得到的提升：",
   "slug": "patterns-agents-basic-workflows"
  },
  "patterns__agents__evaluator_optimizer": {
-  "title": "",
-  "desc": "",
+  "title": "评估器-优化器工作流",
+  "desc": "在此工作流中，一个 LLM 调用负责生成响应，另一个则在循环中提供评估和反馈。",
   "slug": "patterns-agents-evaluator-optimizer"
  },
  "patterns__agents__latency_multi_agent": {
