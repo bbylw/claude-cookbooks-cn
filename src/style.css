@@ -50,7 +50,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-block-start: 5rem;
+    scroll-padding-block-start: 8.5rem;
     scrollbar-color: var(--ink-2) transparent;
     -webkit-text-size-adjust: 100%;
   }
@@ -385,11 +385,7 @@
     gap: 1.3rem;
     padding-block: 1.3rem;
     border-block-end: 1px solid var(--line);
-    content-visibility: auto;
-    contain-intrinsic-size: auto 10.5rem;
     transition: background 0.25s;
-    animation: fade-in 0.5s var(--ease) both;
-    animation-delay: calc(min(var(--i, 0), 11) * 40ms);
   }
   .entry:hover { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
   .entry-no {
