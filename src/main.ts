@@ -2,6 +2,7 @@ import './style.css';
 import { CATEGORY_ZH, RECIPES, UPSTREAM } from './data.ts';
 
 const PAGE_SIZE = 24;
+const LATEST_COUNT = 6;
 const REPO = UPSTREAM;
 
 type SortMode = 'registry' | 'date-desc' | 'date-asc' | 'title';
@@ -33,18 +34,12 @@ function recipeUrl(path: string) {
   return `${REPO}/blob/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-/** Flatten "a/b/guide.ipynb" into readable crumbs: a / b / guide.ipynb */
-function crumb(path: string) {
-  return path.split('/');
-}
-
 function parseStateFromUrl() {
   const params = new URLSearchParams(location.search);
   const catParam = params.get('cat') ?? '全部';
   const sortParam = params.get('sort');
   return {
-    cat:
-      catParam === '全部' || cats.some(([c]) => c === catParam) ? catParam : '全部',
+    cat: catParam === '全部' || cats.some(([c]) => c === catParam) ? catParam : '全部',
     query: params.get('q') ?? '',
     sort: (sortParam === 'date-desc' || sortParam === 'date-asc' || sortParam === 'title'
       ? sortParam
@@ -60,6 +55,8 @@ const els = {
   sort: document.getElementById('sort') as HTMLSelectElement,
   clear: document.getElementById('clear') as HTMLButtonElement,
   chips: document.getElementById('chips')!,
+  catGrid: document.getElementById('cat-grid')!,
+  latestGrid: document.getElementById('latest-grid')!,
   count: document.getElementById('count')!,
   grid: document.getElementById('grid')!,
   empty: document.getElementById('empty') as HTMLElement,
@@ -105,37 +102,72 @@ function filtered() {
   return list;
 }
 
+function tagsHtml(r: (typeof RECIPES)[number]) {
+  return r.categories
+    .map((c, ci) => `<span class="tag ${ci ? 'blue' : ''}">${esc(CATEGORY_ZH[c] ?? c)}</span>`)
+    .join('');
+}
+
+function renderCatGrid() {
+  els.catGrid.innerHTML = cats
+    .map(
+      ([c, n]) => `
+<li>
+  <button type="button" class="cat-card" data-goto-cat="${esc(c)}">
+    <span class="cat-card-top">
+      <span class="cat-name">${esc(CATEGORY_ZH[c] ?? c)}</span>
+      <span class="cat-count">${n} 篇</span>
+    </span>
+    <span class="cat-en">${esc(c)}</span>
+    <span class="cat-arrow" aria-hidden="true">在文档中查看 →</span>
+  </button>
+</li>`,
+    )
+    .join('');
+}
+
+function renderLatest() {
+  const latest = [...RECIPES]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, LATEST_COUNT);
+  els.latestGrid.innerHTML = latest
+    .map(
+      (r) => `
+<li>
+  <a class="latest-card" href="${esc(recipeUrl(r.path))}" target="_blank" rel="noopener">
+    <span class="latest-meta">${r.date ? `<time datetime="${esc(r.date)}">${esc(r.date)}</time>` : ''}<span class="latest-tags">${tagsHtml(r)}</span></span>
+    <span class="latest-title">${esc(r.title)}</span>
+    <span class="latest-desc">${esc(r.description)}</span>
+    <span class="latest-link">打开食谱 <span aria-hidden="true">↗</span></span>
+  </a>
+</li>`,
+    )
+    .join('');
+}
+
 function renderChips() {
   els.chips.innerHTML = [
-    `<li><button type="button" class="chip ${state.cat === '全部' ? 'active' : ''}" data-cat="全部" aria-pressed="${state.cat === '全部'}"><span>全部</span><span class="dots" aria-hidden="true"></span><span class="n">${RECIPES.length}</span></button></li>`,
+    `<li><button type="button" class="chip ${state.cat === '全部' ? 'active' : ''}" data-cat="全部" aria-pressed="${state.cat === '全部'}"><span>全部</span><span class="n">${RECIPES.length}</span></button></li>`,
     ...cats.map(
       ([c, n]) =>
-        `<li><button type="button" class="chip ${state.cat === c ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${state.cat === c}"><span>${esc(CATEGORY_ZH[c] ?? c)}</span><span class="dots" aria-hidden="true"></span><span class="n">${n}</span></button></li>`,
+        `<li><button type="button" class="chip ${state.cat === c ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${state.cat === c}"><span>${esc(CATEGORY_ZH[c] ?? c)}</span><span class="n">${n}</span></button></li>`,
     ),
   ].join('');
 }
 
-function cardHtml(r: (typeof RECIPES)[number], i: number, no: number) {
-  const segments = crumb(r.path);
-  const crumbText = segments
-    .map((seg, i) =>
-      i === segments.length - 1
-        ? `<span class="file">${esc(seg)}</span>`
-        : `<span>${esc(seg)}</span>`,
-    )
-    .join('<span class="sep" aria-hidden="true">/</span>');
-  const noText = String(no).padStart(2, '0');
+function docHtml(r: (typeof RECIPES)[number], no: number) {
+  const file = r.path.split('/').pop() ?? r.path;
   return `
-<li class="entry" style="--i:${i}">
-  <span class="entry-no" aria-hidden="true">${noText}</span>
-  <div class="entry-main">
-    <h3><a class="entry-title" href="${esc(recipeUrl(r.path))}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
-    <p class="entry-desc">${esc(r.description)}</p>
-    <p class="entry-path" aria-label="路径：${esc(r.path)}">${crumbText}</p>
+<li class="doc-item">
+  <span class="doc-no" aria-hidden="true">${String(no).padStart(2, '0')}</span>
+  <div class="doc-main">
+    <h3><a class="doc-title" href="${esc(recipeUrl(r.path))}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+    <p class="doc-desc">${esc(r.description)}</p>
+    <p class="doc-path" aria-label="路径：${esc(r.path)}">${esc(file)}</p>
   </div>
-  <div class="entry-meta">
+  <div class="doc-meta">
     ${r.date ? `<time datetime="${esc(r.date)}">${esc(r.date)}</time>` : ''}
-    ${r.categories.map((c, ci) => `<span class="tag ${ci ? 'blue' : ''}">${esc(CATEGORY_ZH[c] ?? c)}</span>`).join('')}
+    <span class="doc-tags">${tagsHtml(r)}</span>
   </div>
 </li>`;
 }
@@ -143,10 +175,11 @@ function cardHtml(r: (typeof RECIPES)[number], i: number, no: number) {
 function renderGrid() {
   const list = filtered();
   const visible = list.slice(0, state.shown);
-  els.grid.innerHTML = visible.map((r, i) => cardHtml(r, i, REGISTRY_INDEX.get(r.path) ?? i + 1)).join('');
+  els.grid.innerHTML = visible
+    .map((r) => docHtml(r, REGISTRY_INDEX.get(r.path) ?? 0))
+    .join('');
   els.empty.hidden = list.length !== 0;
-  const activeLabel =
-    state.cat === '全部' ? '' : ` · ${CATEGORY_ZH[state.cat] ?? state.cat}`;
+  const activeLabel = state.cat === '全部' ? '' : ` · ${CATEGORY_ZH[state.cat] ?? state.cat}`;
   els.count.textContent = `找到 ${list.length} 篇${activeLabel}`;
   els.clear.hidden = state.cat === '全部' && !state.query.trim() && state.sort === 'registry';
 
@@ -163,18 +196,28 @@ function render(pushToHistory = false) {
   syncUrl(pushToHistory);
 }
 
-els.chips.addEventListener('click', (e) => {
-  const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-cat]');
-  if (!btn) return;
-  const cat = btn.dataset.cat ?? '全部';
+function applyCategory(cat: string, focus = true) {
   if (cat === state.cat) {
-    btn.focus();
+    if (focus) document.querySelector<HTMLElement>(`[data-cat="${CSS.escape(cat)}"]`)?.focus();
     return;
   }
   state.cat = cat;
   state.shown = PAGE_SIZE;
   render(true);
-  document.querySelector<HTMLElement>(`[data-cat="${CSS.escape(cat)}"]`)?.focus();
+  if (focus) document.querySelector<HTMLElement>(`[data-cat="${CSS.escape(cat)}"]`)?.focus();
+}
+
+els.chips.addEventListener('click', (e) => {
+  const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-cat]');
+  if (!btn) return;
+  applyCategory(btn.dataset.cat ?? '全部');
+});
+
+els.catGrid.addEventListener('click', (e) => {
+  const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-goto-cat]');
+  if (!btn) return;
+  applyCategory(btn.dataset.gotoCat ?? '全部', false);
+  document.getElementById('recipes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 addEventListener('popstate', () => {
@@ -202,7 +245,7 @@ els.sort.addEventListener('change', () => {
   state.sort = els.sort.value as SortMode;
   state.shown = PAGE_SIZE;
   renderGrid();
-  syncUrl();
+  syncUrl(true);
 });
 
 els.more.addEventListener('click', () => {
@@ -246,6 +289,8 @@ document.getElementById('search-form')?.addEventListener('submit', (e) => {
   syncUrl();
 });
 
+renderCatGrid();
+renderLatest();
 render();
 
 // Back-to-top button visibility, passive scroll listener
