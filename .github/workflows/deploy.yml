@@ -52,12 +52,13 @@ jobs:
       - name: Smoke test build output
         run: |
           test -f dist/index.html
+          test -f dist/docs.html
           test -f dist/sitemap.xml
           test -f dist/robots.txt
           grep -q "Claude" dist/index.html
           grep -q "application/ld+json" dist/index.html
-          grep -q 'id="search"' dist/index.html
-          grep -q 'id="grid"' dist/index.html
+          grep -q 'id="side-nav"' dist/docs.html
+          grep -q 'id="grid"' dist/docs.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

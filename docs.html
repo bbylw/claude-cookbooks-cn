@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全部食谱 · Claude 食谱文档</title>
+<meta name="description" content="按分类、搜索和排序浏览与上游 anthropics/claude-cookbooks 同步的 102 篇 Claude 食谱。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171512">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c6502e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' text-anchor='middle' fill='%23fff7ed'%3EC%3C/text%3E%3C/svg%3E">
+<!-- __CSS__ -->
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#docs-content">跳到文档内容</a>
+
+<header class="site-header">
+  <div class="docs-header-in">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="打开侧边导航">
+      <span aria-hidden="true">☰</span>
+    </button>
+    <a class="brand" href="./" aria-label="Claude 食谱首页">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>Claude 食谱</span>
+      <span class="brand-sub">文档</span>
+    </a>
+    <nav class="docs-topnav" aria-label="文档页导航">
+      <ul class="nav-list">
+        <li><a href="./">落地页</a></li>
+        <li><a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">上游仓库 <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar" id="docs-sidebar" aria-label="文档侧边导航">
+    <div class="sidebar-head">
+      <span class="side-label">文档目录</span>
+      <button class="icon-btn side-close" id="side-close" type="button" aria-label="关闭侧边导航">✕</button>
+    </div>
+
+    <search class="search-box">
+      <form id="search-form" role="search">
+        <label for="search">搜索食谱</label>
+        <input id="search" name="q" type="search" placeholder="标题、描述、路径或分类…" autocomplete="off" spellcheck="false">
+        <label for="sort">排序方式</label>
+        <select id="sort" name="sort">
+          <option value="registry" selected>上游顺序</option>
+          <option value="date-desc">日期：新到旧</option>
+          <option value="date-asc">日期：旧到新</option>
+          <option value="title">标题 A–Z</option>
+        </select>
+        <button class="btn small block" id="clear" type="button" hidden>清除筛选</button>
+      </form>
+    </search>
+
+    <nav aria-label="按分类浏览食谱">
+      <ul class="side-nav" id="side-nav"></ul>
+    </nav>
+
+    <div class="side-note">
+      <p>开始之前，先准备好三样东西：</p>
+      <ol>
+        <li>在 Anthropic 注册并获取 API 密钥</li>
+        <li>安装 Python 与 anthropic SDK</li>
+        <li>先学 API 基础课程，再看具体食谱</li>
+      </ol>
+      <p><a href="https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals" target="_blank" rel="noopener">打开基础课程 ↗</a></p>
+    </div>
+  </aside>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <main class="docs-content" id="docs-content">
+    <nav class="crumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="./">首页</a></li>
+        <li aria-hidden="true">/</li>
+        <li>文档</li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" id="crumb-cat">全部食谱</li>
+      </ol>
+    </nav>
+
+    <h1 id="docs-title" tabindex="-1">全部食谱</h1>
+    <p class="docs-lede">与上游 <a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">registry.yaml</a> 同步。分类、搜索和排序都可以分享链接。按 <kbd>/</kbd> 快速定位搜索框。</p>
+
+    <p class="count" id="count" role="status" aria-live="polite"></p>
+    <article class="doc-list" aria-label="食谱列表">
+      <ul class="doc-items" id="grid"></ul>
+    </article>
+    <p class="muted empty" id="empty" hidden>没有匹配的食谱，请换个关键词或分类。</p>
+    <div class="more-row" id="more-row" hidden>
+      <button class="btn" id="more" type="button">显示更多</button>
+      <span class="more-note" id="more-note"></span>
+    </div>
+
+    <noscript>
+      <p class="noscript-note">本站需要启用 JavaScript 才能搜索和筛选 102 篇食谱。你也可以<a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">直接前往上游仓库</a>浏览完整目录。</p>
+    </noscript>
+  </main>
+</div>
+
+<script type="module" src="./src/docs.ts"></script>
+</body>
+</html>

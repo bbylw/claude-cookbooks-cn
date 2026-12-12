@@ -27,7 +27,7 @@
 <!-- __CSS__ -->
 </head>
 <body>
-<a class="skip-link" href="#recipes">跳到食谱文档</a>
+<a class="skip-link" href="#categories">跳到食谱分类</a>
 
 <header class="site-header">
   <div class="wrap header-in">
@@ -40,7 +40,7 @@
       <ul class="nav-list">
         <li><a href="#categories">分类</a></li>
         <li><a href="#latest">最新食谱</a></li>
-        <li><a href="#recipes">文档目录</a></li>
+        <li><a href="./docs.html">文档目录</a></li>
         <li><a href="#resources">资源</a></li>
         <li><a class="nav-cta" href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">上游仓库 <span aria-hidden="true">↗</span></a></li>
       </ul>
@@ -49,7 +49,6 @@
 </header>
 
 <main id="main">
-  <!-- Landing: hero -->
   <section class="hero" aria-labelledby="page-title">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-in">
@@ -57,7 +56,7 @@
       <h1 id="page-title">把 Claude 用起来，<br>从一本<span class="accent-word">食谱</span>开始。</h1>
       <p class="lede">面向开发者的 Claude API 实战指南。可复制的代码片段与完整示例，帮你把 AI 能力集成到自己的项目里——按分类、搜索或日期，快速找到需要的食谱。</p>
       <div class="actions">
-        <a class="btn primary" href="#recipes">浏览文档目录 <span aria-hidden="true">↓</span></a>
+        <a class="btn primary" href="./docs.html">打开文档目录 <span aria-hidden="true">→</span></a>
         <a class="btn" href="https://www.anthropic.com" target="_blank" rel="noopener">获取 API 密钥</a>
         <a class="btn ghost" href="https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals" target="_blank" rel="noopener">基础课程</a>
       </div>
@@ -70,19 +69,17 @@
     </div>
   </section>
 
-  <!-- Landing: category showcase -->
   <section class="section" id="categories" aria-labelledby="cats-title">
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">分类浏览</p>
         <h2 id="cats-title">按主题找食谱</h2>
-        <p class="muted">点一个分类，就会跳到下面的文档目录并按该分类筛选。计数是该分类下的食谱数。</p>
+        <p class="muted">点一个分类，就会打开文档页并按该分类筛选。计数是该分类下的食谱数。</p>
       </div>
       <ul class="cat-grid" id="cat-grid"></ul>
     </div>
   </section>
 
-  <!-- Landing: latest -->
   <section class="section band" id="latest" aria-labelledby="latest-title">
     <div class="wrap">
       <div class="section-head row">
@@ -90,71 +87,12 @@
           <p class="kicker">刚刚更新</p>
           <h2 id="latest-title">最新食谱</h2>
         </div>
-        <a class="btn small" href="#recipes">全部食谱 <span aria-hidden="true">→</span></a>
+        <a class="btn small" href="./docs.html?sort=date-desc">全部食谱 <span aria-hidden="true">→</span></a>
       </div>
       <ul class="latest-grid" id="latest-grid"></ul>
     </div>
   </section>
 
-  <!-- Docs: catalog -->
-  <section class="section docs" id="recipes" aria-labelledby="recipes-title" tabindex="-1">
-    <div class="wrap docs-wrap">
-      <div class="docs-head">
-        <p class="kicker">文档目录</p>
-        <h2 id="recipes-title">全部食谱</h2>
-        <p class="muted">与上游 <a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">registry.yaml</a> 同步。分类、搜索和排序都可以分享链接。按 <kbd>/</kbd> 快速定位搜索框。</p>
-      </div>
-
-      <div class="docs-layout">
-        <aside class="docs-side" aria-labelledby="filters-title">
-          <div class="side-card">
-            <h3 id="filters-title">筛选</h3>
-            <search class="search-box">
-              <form id="search-form" role="search">
-                <label for="search">搜索食谱</label>
-                <input id="search" name="q" type="search" placeholder="标题、描述、路径或分类…" autocomplete="off" spellcheck="false">
-                <label for="sort">排序方式</label>
-                <select id="sort" name="sort">
-                  <option value="registry" selected>上游顺序</option>
-                  <option value="date-desc">日期：新到旧</option>
-                  <option value="date-asc">日期：旧到新</option>
-                  <option value="title">标题 A–Z</option>
-                </select>
-                <button class="btn small block" id="clear" type="button" hidden>清除筛选</button>
-              </form>
-            </search>
-            <nav aria-label="按分类筛选">
-              <p class="side-label">分类</p>
-              <ul class="cats" id="chips"></ul>
-            </nav>
-            <div class="side-note">
-              <p>开始之前，先准备好三样东西：</p>
-              <ol>
-                <li>在 Anthropic 注册并获取 API 密钥</li>
-                <li>安装 Python 与 anthropic SDK</li>
-                <li>先学 API 基础课程，再看具体食谱</li>
-              </ol>
-              <p><a href="https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals" target="_blank" rel="noopener">打开基础课程 ↗</a></p>
-            </div>
-          </div>
-        </aside>
-
-        <div class="docs-main">
-          <p class="count" id="count" role="status" aria-live="polite"></p>
-          <article class="doc-list" aria-label="食谱列表">
-            <ul class="doc-items" id="grid"></ul>
-          </article>
-          <p class="muted empty" id="empty" hidden>没有匹配的食谱，请换个关键词或分类。</p>
-          <div class="more-row" id="more-row" hidden>
-            <button class="btn" id="more" type="button">显示更多</button>
-            <span class="more-note" id="more-note"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Landing: resources -->
   <section class="section" id="resources" aria-labelledby="resources-title">
     <div class="wrap">
       <div class="section-head">
@@ -177,7 +115,7 @@
         <h2 id="contrib-title">参与贡献</h2>
         <p>Claude 食谱靠开发者社区持续更新。提交想法、修错字、新增指南或改进现有内容，都能让这份资源对更多人有用。</p>
         <div class="actions center">
-          <a class="btn primary" href="https://github.com/anthropics/anthropic-cookbook/issues" target="_blank" rel="noopener">提交想法</a>
+          <a class="btn primary" href="./docs.html">查看全部食谱</a>
           <a class="btn" href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">查看源码</a>
         </div>
       </div>
@@ -192,6 +130,7 @@
       <nav aria-label="页脚导航">
         <ul class="nav-list foot">
           <li><a href="https://www.anthropic.com" target="_blank" rel="noopener">Anthropic</a></li>
+          <li><a href="./docs.html">文档目录</a></li>
           <li><a href="https://docs.claude.com" target="_blank" rel="noopener">文档</a></li>
           <li><a href="https://www.anthropic.com/discord" target="_blank" rel="noopener">Discord</a></li>
           <li><a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">GitHub</a></li>
@@ -203,7 +142,7 @@
 </footer>
 
 <noscript>
-  <div class="wrap noscript"><p>本站需要启用 JavaScript 才能搜索和筛选 102 篇食谱。你也可以<a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">直接前往上游仓库</a>浏览完整目录。</p></div>
+  <div class="wrap noscript"><p>本站需要启用 JavaScript 才能显示分类和最新食谱。你也可以<a href="./docs.html">前往文档目录</a>或<a href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">直接前往上游仓库</a>浏览完整目录。</p></div>
 </noscript>
 <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
 <script type="module" src="./src/main.ts"></script>
