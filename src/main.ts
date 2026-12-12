@@ -11,6 +11,18 @@ for (const r of RECIPES) for (const c of r.categories) counts.set(c, (counts.get
 const cats = [...counts.entries()].sort((a, b) => b[1] - a[1]);
 const REGISTRY_INDEX = new Map(RECIPES.map((r, i) => [r.path, i + 1] as const));
 
+/** Searchable text per recipe: title, description, path, and category names in English and Chinese. */
+const SEARCH_TEXT = RECIPES.map((r) =>
+  [
+    r.title,
+    r.description,
+    r.path,
+    ...r.categories.flatMap((c) => [c, CATEGORY_ZH[c] ?? c]),
+  ]
+    .join(' ')
+    .toLowerCase(),
+);
+
 function esc(s: string) {
   return s.replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
@@ -26,12 +38,22 @@ function crumb(path: string) {
   return path.split('/');
 }
 
-const state = {
-  cat: '全部',
-  query: '',
-  sort: 'registry' as SortMode,
-  shown: PAGE_SIZE,
-};
+function parseStateFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const catParam = params.get('cat') ?? '全部';
+  const sortParam = params.get('sort');
+  return {
+    cat:
+      catParam === '全部' || cats.some(([c]) => c === catParam) ? catParam : '全部',
+    query: params.get('q') ?? '',
+    sort: (sortParam === 'date-desc' || sortParam === 'date-asc' || sortParam === 'title'
+      ? sortParam
+      : 'registry') as SortMode,
+    shown: PAGE_SIZE,
+  };
+}
+
+const state = parseStateFromUrl();
 
 const els = {
   search: document.getElementById('search') as HTMLInputElement,
@@ -46,36 +68,36 @@ const els = {
   moreNote: document.getElementById('more-note')!,
 };
 
-els.search.value = new URLSearchParams(location.search).get('q') ?? '';
-state.query = els.search.value;
-state.cat = new URLSearchParams(location.search).get('cat') ?? '全部';
-if (!cats.some(([c]) => c === state.cat) && state.cat !== '全部') state.cat = '全部';
-const sortParam = new URLSearchParams(location.search).get('sort');
-if (sortParam === 'date-desc' || sortParam === 'date-asc' || sortParam === 'title') {
-  state.sort = sortParam;
-  els.sort.value = sortParam;
-}
+els.search.value = state.query;
+els.sort.value = state.sort;
 
 const statRecipes = document.getElementById('stat-recipes');
 if (statRecipes) statRecipes.textContent = String(RECIPES.length);
 const statCats = document.getElementById('stat-cats');
 if (statCats) statCats.textContent = String(cats.length);
 
-function syncUrl() {
+function currentUrl() {
   const params = new URLSearchParams();
   if (state.cat !== '全部') params.set('cat', state.cat);
   if (state.query.trim()) params.set('q', state.query.trim());
   if (state.sort !== 'registry') params.set('sort', state.sort);
   const qs = params.toString();
-  history.replaceState(null, '', qs ? `${location.pathname}?${qs}` : location.pathname);
+  return `${location.pathname}?${qs}${location.hash}`.replace('?#', '#');
+}
+
+function syncUrl(push = false) {
+  const url = currentUrl();
+  if (url === location.pathname + location.search + location.hash) return;
+  if (push) history.pushState(null, '', url);
+  else history.replaceState(null, '', url);
 }
 
 function filtered() {
   const q = state.query.trim().toLowerCase();
   let list = RECIPES.filter(
-    (r) =>
+    (r, i) =>
       (state.cat === '全部' || r.categories.includes(state.cat)) &&
-      (!q || `${r.title} ${r.description} ${r.path}`.toLowerCase().includes(q)),
+      (!q || SEARCH_TEXT[i]!.includes(q)),
   );
   if (state.sort === 'date-desc') list = [...list].sort((a, b) => b.date.localeCompare(a.date));
   else if (state.sort === 'date-asc') list = [...list].sort((a, b) => a.date.localeCompare(b.date));
@@ -135,18 +157,34 @@ function renderGrid() {
   }
 }
 
-function render() {
+function render(pushToHistory = false) {
   renderChips();
   renderGrid();
-  syncUrl();
+  syncUrl(pushToHistory);
 }
 
 els.chips.addEventListener('click', (e) => {
   const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-cat]');
   if (!btn) return;
-  state.cat = btn.dataset.cat ?? '全部';
+  const cat = btn.dataset.cat ?? '全部';
+  if (cat === state.cat) {
+    btn.focus();
+    return;
+  }
+  state.cat = cat;
   state.shown = PAGE_SIZE;
-  render();
+  render(true);
+  document.querySelector<HTMLElement>(`[data-cat="${CSS.escape(cat)}"]`)?.focus();
+});
+
+addEventListener('popstate', () => {
+  const next = parseStateFromUrl();
+  const changed =
+    next.cat !== state.cat || next.query !== state.query || next.sort !== state.sort;
+  Object.assign(state, next);
+  els.search.value = state.query;
+  els.sort.value = state.sort;
+  if (changed) render();
 });
 
 let debounce = 0;
@@ -179,7 +217,7 @@ els.clear.addEventListener('click', () => {
   state.shown = PAGE_SIZE;
   els.search.value = '';
   els.sort.value = 'registry';
-  render();
+  render(true);
   els.search.focus();
 });
 
