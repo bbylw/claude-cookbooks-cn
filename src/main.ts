@@ -20,10 +20,6 @@ function recipeUrl(path: string) {
   return `${REPO}/blob/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-function dirOf(path: string) {
-  return path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '';
-}
-
 /** Flatten "a/b/guide.ipynb" into readable crumbs: a / b / guide.ipynb */
 function crumb(path: string) {
   return path.split('/');
@@ -88,10 +84,10 @@ function filtered() {
 
 function renderChips() {
   els.chips.innerHTML = [
-    `<button type="button" class="chip ${state.cat === '全部' ? 'active' : ''}" data-cat="全部" aria-pressed="${state.cat === '全部'}">全部 (${RECIPES.length})</button>`,
+    `<li><button type="button" class="chip ${state.cat === '全部' ? 'active' : ''}" data-cat="全部" aria-pressed="${state.cat === '全部'}"><span>全部</span><span class="n">${RECIPES.length}</span></button></li>`,
     ...cats.map(
       ([c, n]) =>
-        `<button type="button" class="chip ${state.cat === c ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${state.cat === c}">${esc(CATEGORY_ZH[c] ?? c)} (${n})</button>`,
+        `<li><button type="button" class="chip ${state.cat === c ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${state.cat === c}"><span>${esc(CATEGORY_ZH[c] ?? c)}</span><span class="n">${n}</span></button></li>`,
     ),
   ].join('');
 }
@@ -106,15 +102,15 @@ function cardHtml(r: (typeof RECIPES)[number]) {
     )
     .join('<span class="sep" aria-hidden="true">/</span>');
   return `
-<article class="card">
+<li class="card">
   <div class="card-meta">
     ${r.categories.map((c, i) => `<span class="tag ${i ? 'blue' : ''}">${esc(CATEGORY_ZH[c] ?? c)}</span>`).join('')}
-    ${r.date ? `<time class="tag blue" datetime="${esc(r.date)}">${esc(r.date)}</time>` : ''}
+    ${r.date ? `<time datetime="${esc(r.date)}">${esc(r.date)}</time>` : ''}
   </div>
   <h3><a class="card-title-link" href="${esc(recipeUrl(r.path))}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
   <p>${esc(r.description)}</p>
   <p class="card-path" aria-label="路径：${esc(r.path)}">${crumbText}</p>
-</article>`;
+</li>`;
 }
 
 function renderGrid() {
@@ -199,23 +195,12 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduced && 'IntersectionObserver' in window) {
-  const obs = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          obs.unobserve(e.target);
-        }
-      }
-    },
-    { threshold: 0.08 },
-  );
-  document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
-} else {
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-}
+document.getElementById('search-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  state.query = els.search.value;
+  state.shown = PAGE_SIZE;
+  renderGrid();
+  syncUrl();
+});
 
-void dirOf;
 render();
